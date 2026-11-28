@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Button from "@/components/ui/Button";
 import EditorialImage from "@/components/ui/EditorialImage";
 import { photos } from "@/data/photos";
+import { siteConfig } from "@/config/siteConfig";
 
 const values = [
   ["Integridad", "Actuamos con honestidad y respeto por los compromisos asumidos."],
@@ -19,10 +20,10 @@ export default function AboutUsSection() {
           <EditorialImage photo={photos.conversation} className="feature-photo" />
           <div className="section-intro section-intro-inline">
             <h2>Quiénes somos</h2>
-            <p>BREICORP CAPITAL es una línea de BREICORP E.I.R.L. que intermedia y estructura operaciones de financiamiento con respaldo inmobiliario en Perú.</p>
+            <p>{siteConfig.legalEntity} intermedia y estructura operaciones de financiamiento con respaldo inmobiliario en Perú.</p>
             <p>Buscamos que personas y empresas puedan aprovechar el valor de sus inmuebles para concretar sus proyectos. Nuestra visión es ampliar el acceso a opciones de financiamiento e inversión con procesos claros y acompañamiento cercano.</p>
-            <Button href="https://breicorp.com.pe" isExternal variant="outline" icon={<ArrowUpRight className="size-4" />}>
-              Conoce BREICORP E.I.R.L.
+            <Button href={siteConfig.institutionalSite.url} isExternal variant="outline" icon={<ArrowUpRight className="size-4" />}>
+              Sitio de {siteConfig.institutionalSite.name}
             </Button>
           </div>
         </div>

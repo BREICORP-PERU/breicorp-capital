@@ -30,9 +30,9 @@ export const metadata: Metadata = {
   },
   description:
     "Conoce las soluciones de financiamiento con garantía hipotecaria de BREICORP CAPITAL. Solicita información y una evaluación personalizada en Perú.",
-  authors: [{ name: "BREICORP E.I.R.L." }],
+  authors: [{ name: siteConfig.legalEntity }],
   creator: "BREICORP CAPITAL",
-  publisher: "BREICORP E.I.R.L.",
+  publisher: siteConfig.legalEntity,
   robots: {
     index: true,
     follow: true,
@@ -95,6 +95,7 @@ export default function RootLayout({
         legalName: siteConfig.legalEntity,
         taxID: siteConfig.ruc,
         url: siteConfig.domain,
+        sameAs: Object.values(siteConfig.socialLinks).map(({ url }) => url),
         logo: `${siteConfig.domain}/LOGOTIPO.webp`,
         image: `${siteConfig.domain}/og-breicorp-capital.png`,
         description: siteConfig.description,

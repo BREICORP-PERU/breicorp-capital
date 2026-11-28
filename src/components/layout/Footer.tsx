@@ -27,7 +27,7 @@ export default function Footer() {
             <BrandLogo variant="light" size="lg" />
 
             <p className="text-sm leading-relaxed text-neutral-400 max-w-sm">
-              Línea de negocio de <strong className="text-white">BREICORP E.I.R.L.</strong> orientada a la intermediación y gestión de operaciones de financiamiento con garantía hipotecaria entre solicitantes e inversionistas privados.
+              <strong className="text-white">{siteConfig.legalEntity}</strong> intermedia y gestiona operaciones de financiamiento con garantía hipotecaria entre solicitantes e inversionistas privados.
             </p>
             <p className="text-xs text-neutral-400">RUC {siteConfig.ruc} · {siteConfig.address}</p>
 
@@ -42,21 +42,16 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Vinculación institucional con Empresa Matriz */}
+            {/* Enlace institucional */}
             <div className="pt-2 border-t border-neutral-800/60 max-w-sm">
-              <span className="text-[11px] uppercase tracking-wider text-neutral-400 block mb-2 font-medium">
-                Empresa matriz
-              </span>
               <a
-                href="https://breicorp.com.pe"
+                href={siteConfig.institutionalSite.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-300 hover:text-white hover:border-neutral-700 hover:bg-neutral-800/80 transition-all group"
-                aria-label="Conoce BREICORP E.I.R.L. (abre en nueva pestaña)"
+                className="inline-flex min-h-11 items-center gap-2.5 px-3.5 py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-300 hover:text-white hover:border-neutral-700 hover:bg-neutral-800/80 transition-colors group"
               >
-                <span className="text-neutral-400 group-hover:text-neutral-300">Conoce</span>
-                <strong className="text-white font-semibold">BREICORP E.I.R.L.</strong>
-                <ExternalLink className="w-3.5 h-3.5 text-neutral-400 group-hover:text-brand-orange transition-colors shrink-0" />
+                <span>Sitio de <strong className="text-white font-semibold">{siteConfig.institutionalSite.name}</strong></span>
+                <ExternalLink aria-hidden="true" className="w-3.5 h-3.5 text-neutral-400 group-hover:text-brand-orange transition-colors shrink-0" />
               </a>
             </div>
           </div>
@@ -197,6 +192,22 @@ export default function Footer() {
               </a>
             </div>
 
+            <ul aria-label="Redes sociales de BREICORP CAPITAL" className="flex flex-wrap gap-x-4 text-sm">
+              {Object.values(siteConfig.socialLinks).map(({ name, url }) => (
+                <li key={name}>
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-sm underline underline-offset-4 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  >
+                    {name}
+                    <ExternalLink aria-hidden="true" className="size-3.5" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+
             <div className="flex items-center gap-2 pt-2 text-[11px] text-neutral-400">
               <ShieldCheck className="w-4 h-4 text-brand-orange" />
               <span>Garantías sujetas a evaluación y formalización contractual</span>
@@ -219,16 +230,7 @@ export default function Footer() {
         {/* Barra inferior de derechos y enlaces legales */}
         <div className="mt-8 pt-6 border-t border-neutral-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
           <div>
-            © {currentYear} <span className="text-white font-medium">BREICORP CAPITAL</span>. Una marca de{" "}
-            <a
-              href="https://breicorp.com.pe"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white font-medium hover:text-brand-orange underline underline-offset-4 decoration-neutral-700 hover:decoration-[#EE3C06] transition-colors"
-            >
-              BREICORP E.I.R.L.
-            </a>
-            . Todos los derechos reservados.
+            © {currentYear} <span className="text-white font-medium">{siteConfig.legalEntity}</span> · Todos los derechos reservados.
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
@@ -248,7 +250,7 @@ export default function Footer() {
             <Link href="/politica-de-cookies" className="hover:text-white transition-colors">Política de cookies</Link>
             <CookieSettingsButton className="min-h-11 text-neutral-400 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" />
             <Link href="/politica-de-pagos-y-reembolsos" className="hover:text-white transition-colors">Pagos y reembolsos</Link>
-            <a href="https://breicorpperu.breicorp.pe/reclamos" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Libro de reclamaciones</a>
+            <a href={siteConfig.complaintsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Libro de reclamaciones</a>
           </div>
         </div>
       </div>

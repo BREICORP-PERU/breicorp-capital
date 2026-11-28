@@ -19,7 +19,7 @@ function TingoMariaStructuredData() {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "FinancialService"],
     name: "BREICORP CAPITAL - Tingo María",
-    legalName: "BREICORP E.I.R.L.",
+    legalName: siteConfig.legalEntity,
     taxID: siteConfig.ruc,
     url: pageUrl,
     telephone: siteConfig.contact.whatsappDisplay,

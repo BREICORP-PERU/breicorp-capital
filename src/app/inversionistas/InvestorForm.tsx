@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Button from "@/components/ui/Button";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
-import { investorWhatsAppMessage, whatsappHref } from "@/config/siteConfig";
+import { investorWhatsAppMessage, siteConfig, whatsappHref } from "@/config/siteConfig";
 
 interface InvestorFormData {
   fullName: string;
@@ -112,7 +112,7 @@ export default function InvestorForm() {
               aria-describedby={errors.consent ? "inv_consent_error" : undefined}
               className="mt-1 h-5 w-5 shrink-0 accent-[#C6A15B]"
             />
-            <span>Autorizo a BREICORP E.I.R.L. a usar los datos que facilito para preparar esta consulta y responderme si envío el mensaje por WhatsApp. He leído la <Link href="/politica-de-privacidad" target="_blank" rel="noopener noreferrer" className="font-semibold underline">política de privacidad</Link>. *</span>
+            <span>Autorizo a {siteConfig.legalEntity} a usar los datos que facilito para preparar esta consulta y responderme si envío el mensaje por WhatsApp. He leído la <Link href="/politica-de-privacidad" target="_blank" rel="noopener noreferrer" className="font-semibold underline">política de privacidad</Link>. *</span>
           </label>
           {errors.consent && <p id="inv_consent_error" className="text-xs text-red-600">{errors.consent}</p>}
         </div>

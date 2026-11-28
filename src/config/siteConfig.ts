@@ -4,10 +4,12 @@
  * se gestionan en este archivo para evitar duplicidad y facilitar actualizaciones.
  */
 
+const legalEntity = "BREICORP CAPITAL E.I.R.L.";
+
 export const siteConfig = {
   name: "BREICORP CAPITAL",
-  legalEntity: "BREICORP E.I.R.L.",
-  ruc: "20615859312",
+  legalEntity,
+  ruc: "20616643623",
   address: "Av. Tito Jaime 642, Tingo María, Huánuco, Perú",
   postalCode: "10131",
   geo: {
@@ -19,6 +21,13 @@ export const siteConfig = {
     "Soluciones de financiamiento y oportunidades de inversión con respaldo inmobiliario en Perú, sujetas a evaluación.",
   domain: "https://www.breicorpcapital.pe",
   ogImage: "https://www.breicorpcapital.pe/og-breicorp-capital.png",
+  institutionalSite: { name: "BREICORP E.I.R.L.", url: "https://breicorp.com.pe" },
+  complaintsUrl: "https://breicorpperu.breicorp.pe/reclamos",
+  socialLinks: {
+    facebook: { name: "Facebook", url: "https://www.facebook.com/people/Breicorp-Capital/100090810292909/" },
+    instagram: { name: "Instagram", url: "https://www.instagram.com/breicorpcapital/" },
+    tiktok: { name: "TikTok", url: "https://www.tiktok.com/@breicorp.capital" },
+  },
 
   // Ubicación inicial
   locations: [
@@ -64,7 +73,7 @@ export const siteConfig = {
 
   // Descargo legal corporativo
   legalDisclaimer:
-    "BREICORP CAPITAL es una línea comercial de BREICORP E.I.R.L. orientada a la gestión e intermediación de operaciones de financiamiento privado con garantía hipotecaria. Cada operación está sujeta a evaluación, disponibilidad de capital y formalización contractual. Este sitio no ofrece depósitos ni presenta a BREICORP CAPITAL como entidad bancaria.",
+    `${legalEntity} gestiona e intermedia operaciones de financiamiento privado con garantía hipotecaria. Cada operación está sujeta a evaluación, disponibilidad de capital y formalización contractual. Este sitio no ofrece depósitos ni presenta a BREICORP CAPITAL como entidad bancaria.`,
 };
 
 export type SiteConfig = typeof siteConfig;
