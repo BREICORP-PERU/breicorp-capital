@@ -13,6 +13,9 @@ import BrandLogo from "@/components/ui/BrandLogo";
 import { siteConfig, whatsappHref } from "@/config/siteConfig";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import CookieSettingsButton from "@/components/analytics/CookieSettingsButton";
+import SocialIcon from "@/components/ui/SocialIcon";
+
+const socialPlatforms = ["facebook", "instagram", "tiktok"] as const;
 
 export default function Footer() {
   const currentYear = 2026;
@@ -192,20 +195,23 @@ export default function Footer() {
               </a>
             </div>
 
-            <ul aria-label="Redes sociales de BREICORP CAPITAL" className="flex flex-wrap gap-x-4 text-sm">
-              {Object.values(siteConfig.socialLinks).map(({ name, url }) => (
-                <li key={name}>
-                  <a
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-sm underline underline-offset-4 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                  >
-                    {name}
-                    <ExternalLink aria-hidden="true" className="size-3.5" />
-                  </a>
-                </li>
-              ))}
+            <ul aria-label="Redes sociales de BREICORP CAPITAL" className="flex flex-wrap gap-3">
+              {socialPlatforms.map((platform) => {
+                const { name, url } = siteConfig.socialLinks[platform];
+                return (
+                  <li key={platform}>
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={name}
+                      className="inline-flex size-11 items-center justify-center rounded-lg border border-neutral-700 text-neutral-200 transition-colors hover:border-brand-orange hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                      <SocialIcon platform={platform} />
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
 
             <div className="flex items-center gap-2 pt-2 text-[11px] text-neutral-400">
