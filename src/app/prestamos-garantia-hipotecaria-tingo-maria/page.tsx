@@ -234,7 +234,7 @@ export default function TingoMariaPage() {
         </div>
       </nav>
 
-      <section id="inicio-tingo-maria" className="site-shell inner-hero editorial-split">
+      <section id="inicio-tingo-maria" className="site-shell inner-hero editorial-split tingo-hero">
         <div className="section-intro section-intro-inline">
           <h1 className="page-headline">Préstamos con garantía hipotecaria en Tingo María</h1>
           <p>Financiamiento privado para empresarios y comerciantes de Leoncio Prado. Evaluamos tu solicitud con el respaldo de un inmueble inscrito en SUNARP.</p>
@@ -246,7 +246,12 @@ export default function TingoMariaPage() {
           </div>
           <p className="flex items-start gap-2"><MapPin className="mt-1 size-4 shrink-0" aria-hidden="true" /> {siteConfig.address}</p>
         </div>
-        <EditorialImage photo={photos.tingoMaria} preload />
+        <EditorialImage
+          photo={photos.tingoMaria}
+          className="tingo-hero-photo"
+          sizes="(min-width: 1440px) 656px, (min-width: 1024px) 50vw, (min-width: 768px) 44vw, 92vw"
+          preload
+        />
       </section>
 
       <section className="editorial-section tone-sand" aria-labelledby="coverage-heading">

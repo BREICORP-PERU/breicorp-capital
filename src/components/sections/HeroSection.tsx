@@ -32,10 +32,10 @@ export default function HeroSection() {
             <EditorialImage
               photo={photos.house}
               className="hero-photo"
-              sizes="(min-width: 1280px) 610px, (min-width: 1024px) 51vw, 100vw"
+              sizes="(min-width: 1440px) 656px, (min-width: 1024px) 50vw, 92vw"
               preload
             />
-            <figcaption><MapPin className="size-4" aria-hidden="true" /> Atención en Tingo María y Huánuco</figcaption>
+            <figcaption><MapPin className="size-4 text-brand-orange" aria-hidden="true" /> Atención en Tingo María y Huánuco</figcaption>
           </figure>
         </div>
         <ul className="trust-strip" aria-label="Condiciones generales">

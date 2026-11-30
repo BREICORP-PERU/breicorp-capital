@@ -22,7 +22,8 @@ export default function VisualSelector({
   options: readonly [Option, ...Option[]];
   sequence?: boolean;
 }) {
-  const [selected, setSelected] = useState(0);
+  const [selection, setSelection] = useState<number | null>(null);
+  const selected = selection ?? 0;
   const panelId = useId();
   const option = options[selected];
 
@@ -35,7 +36,9 @@ export default function VisualSelector({
             key={item.label}
             aria-pressed={index === selected}
             aria-controls={panelId}
-            onClick={() => setSelected(index)}
+            onClick={() => {
+              if (index !== selected) setSelection(index);
+            }}
           >
             {sequence && <span className="selector-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>}
             <span>{item.label}</span>
@@ -44,7 +47,14 @@ export default function VisualSelector({
         ))}
       </div>
       <div id={panelId} className="selector-panel">
-        <EditorialImage key={option.photo.src} photo={option.photo} className="selector-photo" />
+        <EditorialImage
+          key={option.photo.src}
+          photo={option.photo}
+          className="selector-photo"
+          onLoad={selection === null ? undefined : (event) => {
+            event.currentTarget.classList.add("selector-photo-loaded");
+          }}
+        />
         <div aria-live="polite" aria-atomic="true" className="selector-copy">
           <h3>{option.title}</h3>
           <p>{option.description}</p>

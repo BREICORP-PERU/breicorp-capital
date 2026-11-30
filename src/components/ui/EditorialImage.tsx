@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { type ImageProps } from "next/image";
 import type { Photo } from "@/data/photos";
 
 export default function EditorialImage({
@@ -7,12 +7,14 @@ export default function EditorialImage({
   sizes = "(min-width: 1024px) 50vw, 100vw",
   preload = false,
   decorative = false,
+  onLoad,
 }: {
   photo: Photo;
   className?: string;
   sizes?: string;
   preload?: boolean;
   decorative?: boolean;
+  onLoad?: ImageProps["onLoad"];
 }) {
   return (
     <div className={`editorial-image ${className}`}>
@@ -22,6 +24,7 @@ export default function EditorialImage({
         fill
         sizes={sizes}
         preload={preload}
+        onLoad={onLoad}
         className="object-cover"
       />
     </div>

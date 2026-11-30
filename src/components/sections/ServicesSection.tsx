@@ -40,7 +40,7 @@ export default function ServicesSection() {
           {services.map((service) => (
             <article className="solution-card" key={service.href}>
               <Link className="solution-link" href={service.href}>
-                <EditorialImage photo={service.photo} decorative sizes="(min-width: 1024px) 42vw, (min-width: 640px) 50vw, 100vw" />
+                <EditorialImage photo={service.photo} decorative sizes="(min-width: 1440px) 412px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw" />
                 <div className="solution-title">
                   <h3>{service.title}</h3>
                   <ArrowUpRight className="size-5 shrink-0" aria-hidden="true" />
