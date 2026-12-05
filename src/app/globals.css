@@ -107,6 +107,7 @@ body {
     position: absolute;
     inset: 100% 0 auto;
     overflow-y: auto;
+    overscroll-behavior: contain;
     max-height: calc(100dvh - 9rem);
     background: #fff;
     border-bottom: 1px solid var(--line);
@@ -114,6 +115,7 @@ body {
     padding-block: .5rem 1rem;
   }
 
+  .header-mobile-nav[data-open="false"] { display: none; }
   .header-mobile-nav a + a { border-top: 1px solid var(--line); }
 
   .home-hero { padding-block: clamp(2.25rem, 5vw, 4.75rem) 0; }
@@ -360,12 +362,45 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .button-feedback,
+  .header-toggle,
+  .selector-options button {
+    transition: scale 160ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out;
+  }
+
+  :is(.button-feedback, .header-toggle, .selector-options button):active {
+    scale: .98;
+    transition-duration: 80ms;
+  }
+
   /* Adaptación de Fade Content de React Bits al cambio de etapa. */
   .selector-photo-loaded { animation: selector-photo-fade-in 180ms ease-out; }
 
   @keyframes selector-photo-fade-in {
     from { opacity: .45; }
     to { opacity: 1; }
+  }
+}
+
+@media (width < 1120px) and (prefers-reduced-motion: no-preference) {
+  @supports (transition-behavior: allow-discrete) {
+    .header-mobile-nav {
+      opacity: 1;
+      translate: 0 0;
+      transition: opacity 150ms ease-out, translate 150ms ease-out, display 150ms allow-discrete;
+    }
+
+    .header-mobile-nav[data-open="false"] {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+
+    @starting-style {
+      .header-mobile-nav[data-open="true"] {
+        opacity: 0;
+        translate: 0 -6px;
+      }
+    }
   }
 }
 

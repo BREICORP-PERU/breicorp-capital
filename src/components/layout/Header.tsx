@@ -45,7 +45,7 @@ export default function Header() {
             ref={toggleRef}
             type="button"
             className="header-toggle"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            onClick={() => setMobileMenuOpen((open) => !open)}
             aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú de navegación"}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-menu"
@@ -54,7 +54,13 @@ export default function Header() {
           </button>
         </div>
       </div>
-      <nav id="mobile-menu" aria-label="Menú móvil" className="header-mobile-nav" hidden={!mobileMenuOpen}>
+      <nav
+        id="mobile-menu"
+        aria-label="Menú móvil"
+        className="header-mobile-nav"
+        data-open={mobileMenuOpen}
+        inert={!mobileMenuOpen}
+      >
         <div className="site-shell">
           {siteConfig.navLinks.map((item) => (
             <Link

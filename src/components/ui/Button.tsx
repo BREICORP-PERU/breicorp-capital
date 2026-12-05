@@ -28,7 +28,7 @@ export default function Button({
   ...props
 }: ButtonProps) {
   const baseClasses =
-    "inline-flex min-h-11 items-center justify-center text-center font-semibold rounded-lg transition-colors duration-150 cursor-pointer select-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none";
+    "button-feedback inline-flex min-h-11 items-center justify-center text-center font-semibold rounded-lg transition-colors duration-150 cursor-pointer select-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none";
 
   const sizeClasses = {
     sm: "px-3.5 py-1.5 text-xs gap-1.5",
