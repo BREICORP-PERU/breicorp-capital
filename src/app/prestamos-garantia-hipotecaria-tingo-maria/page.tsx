@@ -299,6 +299,19 @@ export default function TingoMariaPage() {
         <div className="site-shell">
           <SectionHeading id="process-heading" title="El proceso en cuatro pasos" align="left" className="mb-8" />
           <VisualSelector label="Pasos para solicitar financiamiento en Tingo María" options={steps} sequence />
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <section className="space-y-3 border-t border-[var(--line)] pt-5" aria-labelledby="datos-consulta-whatsapp">
+              <h3 id="datos-consulta-whatsapp" className="text-xl font-bold">¿Qué datos necesito para iniciar la evaluación en Tingo María por WhatsApp?</h3>
+              <p className="text-[var(--ink-muted)]">Cuéntanos para qué necesitas el financiamiento y en qué distrito está el inmueble que usarías como garantía.</p>
+              <p className="text-[var(--ink-muted)]">El equipo te indicará qué información del inmueble necesita para revisar tu caso.</p>
+              <Button href={whatsappUrl} isExternal variant="outline" size="sm">Iniciar consulta por WhatsApp</Button>
+            </section>
+            <section className="space-y-3 border-t border-[var(--line)] pt-5" aria-labelledby="evaluacion-inicial-y-aprobacion">
+              <h3 id="evaluacion-inicial-y-aprobacion" className="text-xl font-bold">¿Qué diferencia hay entre la evaluación inicial y la aprobación del préstamo?</h3>
+              <p className="text-[var(--ink-muted)]">La evaluación inicial permite saber si tu caso puede avanzar. La aprobación depende de la revisión del inmueble, tu capacidad de pago y las condiciones de la operación.</p>
+              <Link className="inline-flex min-h-11 items-center font-semibold underline" href="/guias/requisitos-prestamo-garantia-hipotecaria-peru-sunarp">Ver la guía de requisitos y documentos</Link>
+            </section>
+          </div>
         </div>
       </section>
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ServiceDetail, ServiceHero } from "@/components/ui/ServicePage";
 import RelatedServices from "@/components/ui/RelatedServices";
 import { photos } from "@/data/photos";
@@ -46,10 +47,7 @@ export default function PrestamosGarantiaHipotecariaPage() {
           <p>
             El sitio informa que se consideran la actividad económica y capacidad de pago, junto con la situación registral y valoración del inmueble. Se contemplan casas, departamentos, locales comerciales y terrenos con partida inscrita en SUNARP.
           </p>
-          <p>
-            El importe, plazo, tasas y gastos se determinan para cada operación y deben constar en sus documentos contractuales.
-          </p>
-          </ServiceDetail>
+        </ServiceDetail>
         <ServiceDetail id="proceso-hipotecario" title="Proceso de atención" photo={photos.documents}>
           <ol className="list-decimal pl-6 space-y-2 text-neutral-700">
             <li>Envía una consulta inicial por WhatsApp.</li>
@@ -57,7 +55,12 @@ export default function PrestamosGarantiaHipotecariaPage() {
             <li>Si la operación avanza, se presentan las condiciones y se formaliza mediante los instrumentos contractuales y notariales correspondientes.</li>
           </ol>
           <p className="text-sm text-neutral-600">Enviar una consulta no implica aprobación ni desembolso.</p>
-          </ServiceDetail>
+        </ServiceDetail>
+        <ServiceDetail id="gastos-antes-de-firmar" title="¿Qué gastos debo revisar antes de firmar un préstamo con garantía hipotecaria?" photo={photos.conversation}>
+          <p>Pide que la propuesta detalle el monto, la tasa, el plazo y los gastos aplicables a tu operación antes de asumir un compromiso.</p>
+          <p>Si la propuesta contempla tasación, notaría o inscripción registral, confirma cuánto cuesta cada concepto, quién lo paga y cuándo corresponde pagarlo. Revisa que las condiciones acordadas figuren en los documentos del préstamo.</p>
+          <Link className="inline-flex min-h-11 items-center font-semibold underline" href="/guias/requisitos-prestamo-garantia-hipotecaria-peru-sunarp">Ver el proceso de revisión y formalización</Link>
+        </ServiceDetail>
         <section className="space-y-5" aria-labelledby="otros-servicios-hipotecarios">
           <h2 id="otros-servicios-hipotecarios">Explora otras opciones</h2>
           <RelatedServices links={["business","investment"]} />
