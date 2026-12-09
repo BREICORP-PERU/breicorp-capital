@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ServiceDetail, ServiceHero } from "@/components/ui/ServicePage";
 import RelatedServices from "@/components/ui/RelatedServices";
 import { photos } from "@/data/photos";
+import { higherMortgageAmounts, mortgageAmountRange, mortgageCreditReportPolicy } from "@/data/mortgageTerms";
 import ServiceStructuredData from "@/components/seo/ServiceStructuredData";
 import { siteConfig, whatsappHref } from "@/config/siteConfig";
 
@@ -43,11 +44,40 @@ export default function PrestamosGarantiaHipotecariaPage() {
         contact={whatsappHref("Hola BREICORP CAPITAL, deseo consultar sobre financiamiento con garantía hipotecaria.")}
       />
       <div className="site-shell service-details">
-        <ServiceDetail id="requisitos-hipotecarios" title="¿Qué se evalúa?" photo={photos.property}>
-          <p>
-            El sitio informa que se consideran la actividad económica y capacidad de pago, junto con la situación registral y valoración del inmueble. Se contemplan casas, departamentos, locales comerciales y terrenos con partida inscrita en SUNARP.
-          </p>
+        <ServiceDetail id="requisitos-hipotecarios" title="¿Qué requisitos se evalúan?" photo={photos.property}>
+          <p>Se requiere un inmueble con título inscrito en SUNARP y documentación para evaluar la solicitud.</p>
+          <p>Se revisan la situación legal y registral, el valor del inmueble y la capacidad de pago del solicitante. Se evalúan casas, departamentos, locales comerciales y terrenos.</p>
+          <p>{mortgageCreditReportPolicy}</p>
         </ServiceDetail>
+        <section className="space-y-4" aria-labelledby="montos-y-costos">
+          <h2 id="montos-y-costos">¿Cuánto puedo solicitar y cuánto cuesta el préstamo?</h2>
+          <p>{mortgageAmountRange}, sujeto a evaluación y aprobación. {higherMortgageAmounts}</p>
+          <table className="w-full max-w-3xl border-collapse text-left text-sm sm:text-base">
+            <caption className="pb-2 text-left font-semibold">Tasas de interés mensual por monto solicitado</caption>
+            <thead className="bg-[var(--paper-deep)]">
+              <tr>
+                <th scope="col" className="px-3 py-2">Monto solicitado</th>
+                <th scope="col" className="px-3 py-2">Interés mensual</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[var(--line)] border-b border-[var(--line)]">
+              <tr><td className="px-3 py-3">Desde S/ 20.000 y por debajo de S/ 30.000</td><td className="px-3 py-3 font-semibold">6 %</td></tr>
+              <tr><td className="px-3 py-3">Desde S/ 30.000 hasta S/ 50.000, ambos incluidos</td><td className="px-3 py-3 font-semibold">5 %</td></tr>
+              <tr><td className="px-3 py-3">Más de S/ 50.000 hasta S/ 1.000.000</td><td className="px-3 py-3 font-semibold">4 %</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Comisión por colocación:</strong> 5 % del monto del crédito, en un solo pago.</p>
+          <p>La propuesta escrita identifica al prestamista e indica quién cobra la comisión, cuándo y cómo se paga, el costo total y los demás gastos aplicables. Para montos superiores a S/ 1.000.000, la tasa se indica en la propuesta individual.</p>
+          <a className="inline-flex min-h-11 items-center font-semibold underline" href="#gastos-antes-de-firmar">Ver qué gastos revisar antes de firmar</a>
+        </section>
+        <section className="space-y-4" aria-labelledby="propiedad-del-inmueble">
+          <h2 id="propiedad-del-inmueble">¿Qué pasa con mi inmueble al constituir la hipoteca?</h2>
+          <p>El propietario conserva la titularidad y la posesión del inmueble al constituirse la hipoteca. El inmueble queda gravado a favor del acreedor como garantía del cumplimiento de la obligación.</p>
+        </section>
+        <section className="space-y-4" aria-labelledby="usos-del-prestamo">
+          <h2 id="usos-del-prestamo">¿Para qué puedo usar el préstamo con garantía hipotecaria?</h2>
+          <p>Puedes solicitarlo para ampliar tu negocio, comprar mercadería o equipos, invertir en nuevos proyectos, financiar capital de trabajo, consolidar obligaciones o atender necesidades personales. Cada solicitud está sujeta a evaluación y aprobación.</p>
+        </section>
         <ServiceDetail id="proceso-hipotecario" title="Proceso de atención" photo={photos.documents}>
           <ol className="list-decimal pl-6 space-y-2 text-neutral-700">
             <li>Envía una consulta inicial por WhatsApp.</li>

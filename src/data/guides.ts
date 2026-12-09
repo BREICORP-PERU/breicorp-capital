@@ -1,4 +1,5 @@
 import { photos, type Photo } from "./photos";
+import { mortgageCreditReportPolicy } from "./mortgageTerms";
 
 export interface GuideSection {
   title: string;
@@ -94,7 +95,7 @@ export const guides: Guide[] = [
           "Se admiten declaraciones juradas mensuales de SUNAT (Formularios 621 para empresas y personas con negocio), boletas de compra/venta, cuadernos de caja, contratos comerciales o movimientos bancarios recientes.",
         ],
         highlight:
-          "En BREICORP CAPITAL no se descarta a solicitantes únicamente por figurar en centrales de riesgo (Infocorp), siempre que la actividad comercial actual y el valor de la garantía sustenten la viabilidad.",
+          mortgageCreditReportPolicy,
       },
       {
         title: "5. El proceso de formalización notarial paso a paso",
@@ -134,17 +135,17 @@ export const guides: Guide[] = [
     title: "¿Se puede solicitar un préstamo con garantía hipotecaria estando en Infocorp?",
     metaTitle: "Préstamo con Garantía Hipotecaria en Infocorp Perú | Guía",
     metaDescription:
-      "Descubre cómo acceder a financiamiento con garantía hipotecaria en Perú incluso con historial negativo o deudas en Infocorp, Equifax o la SBS.",
+      "Conoce cómo BREICORP CAPITAL evalúa solicitudes con garantía hipotecaria sin consultar Infocorp ni el reporte de deudas de la SBS.",
     kicker: "Historial Crediticio y Alternativas",
     summary:
-      "Aprende cómo funciona la evaluación de financiamiento privado cuando la banca tradicional te rechaza por reportes crediticios o deudas castigadas.",
+      mortgageCreditReportPolicy,
     publishedAt: "2026-11-20",
     updatedAt: "2026-11-21",
     readTime: "5 min de lectura",
     category: "Historial Crediticio",
     author: "Equipo Legal y Financiero de BREICORP CAPITAL",
     keyTakeaways: [
-      "La banca tradicional suele rechazar de forma automática a solicitantes con semáforo rojo en Infocorp.",
+      "Puedes solicitar una evaluación aunque tengas deudas reportadas.",
       "El financiamiento privado con garantía hipotecaria prioriza el valor tangible del inmueble y el flujo comercial actual.",
       "Parte del capital obtenido puede destinarse a comprar o cancelar deudas coactivas para limpiar el historial crediticio.",
       "Es indispensable que el solicitante demuestre capacidad de pago mediante ventas, ingresos comerciales o contratos vigentes.",
@@ -161,7 +162,7 @@ export const guides: Guide[] = [
         title: "2. La ventaja del financiamiento privado con garantía hipotecaria",
         paragraphs: [
           "El financiamiento privado opera con un análisis cualitativo y personalizado. Al contar con un inmueble inscrito en SUNARP que sirve como garantía real inscrita, el riesgo de la operación se reduce de forma sustancial.",
-          "Por esta razón, la evaluación no se enfoca únicamente en el pasado crediticio, sino en dos factores presentes:",
+          "En BREICORP CAPITAL, la evaluación considera estos dos factores:",
         ],
         list: [
           "La tasación comercial y situación registral limpia del inmueble.",
@@ -173,13 +174,12 @@ export const guides: Guide[] = [
       {
         title: "3. Requisitos para evaluar un caso con reporte en Infocorp",
         paragraphs: [
-          "Si tienes deudas reportadas en centrales de riesgo, para avanzar en una evaluación en BREICORP CAPITAL se requiere:",
+          "Para avanzar en una evaluación en BREICORP CAPITAL se requiere:",
         ],
         list: [
           "Partida electrónica del inmueble emitida por SUNARP.",
           "DNI del propietario o propietarios.",
           "Sustento de ingresos actuales (ventas de negocio, recibos por honorarios, alquileres, etc.).",
-          "Monto aproximado de la deuda en centrales de riesgo para calcular el plan financiero.",
         ],
       },
     ],
@@ -238,7 +238,7 @@ export const guides: Guide[] = [
           "A continuación se detallan las principales diferencias operativas:",
         ],
         list: [
-          "Historial crediticio: La banca exige récord limpio en Infocorp; el financiamiento privado evalúa casos reportados.",
+          mortgageCreditReportPolicy,
           "Velocidad: Banca 45 - 90 días; Financiamiento privado estructurado en plazos ágiles.",
           "Seguridad jurídica: Ambos exigen Notaría e inscripción registral en SUNARP.",
           "Flexibilidad de cuotas: El financiamiento privado permite pactar cronogramas con cuotas adaptadas al ciclo del negocio.",

@@ -4,6 +4,7 @@ import ReadingIndex from "@/components/ui/ReadingIndex";
 ﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/config/siteConfig";
+import { mortgageTermsHref } from "@/data/mortgageTerms";
 
 export const metadata: Metadata = {
   title: "Pagos, devoluciones y reembolsos",
@@ -28,7 +29,7 @@ export default function PagosYReembolsosPage() {
       ]} /></div>
       <div className="space-y-8 max-w-[70ch] leading-relaxed">
         <section id="consultas-desde-la-web"><h2 className="text-xl font-bold text-brand-black">Consultas desde la web</h2><p className="mt-2">Este sitio no ofrece una pasarela de pago ni cobra por abrir o enviar una consulta. Por ello, no hay un cargo realizado por la web que pueda devolverse desde ella. No transfieras dinero únicamente por un mensaje o promesa de aprobación; verifica la identidad del interlocutor y las condiciones por escrito.</p></section>
-        <section id="operaciones-contratadas-por-separado"><h2 className="text-xl font-bold text-brand-black">Operaciones contratadas por separado</h2><p className="mt-2">Si existiera un pago asociado a un servicio u operación posterior, su concepto, importe, comprobante, condiciones de devolución y medio de pago deben constar en los documentos acordados antes del cobro. Una solicitud de devolución se evaluará según esos documentos y la normativa aplicable; esta página no promete ni excluye un reembolso automático.</p></section>
+        <section id="operaciones-contratadas-por-separado"><h2 className="text-xl font-bold text-brand-black">Operaciones contratadas por separado</h2><p className="mt-2">Consulta los <Link href={mortgageTermsHref} className="underline">montos y costos del préstamo con garantía hipotecaria</Link>. La propuesta escrita indica los cargos aplicables a tu operación. El concepto, importe, comprobante, condiciones de devolución y medio de pago deben constar en los documentos acordados antes del cobro. Las solicitudes de devolución se evalúan según esos documentos y la normativa aplicable.</p></section>
         <section id="solicitud-y-contracargos"><h2 className="text-xl font-bold text-brand-black">Solicitud y contracargos</h2><p className="mt-2">Para consultar o solicitar la devolución de un pago efectivamente realizado, escribe a <a className="underline" href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a> con el concepto, fecha y comprobante, evitando compartir datos completos de tarjetas. Si el cargo se hizo con tarjeta, consulta también con tu emisor sobre el procedimiento de contracargo. Este texto no limita tus derechos como consumidor.</p></section>
         <section id="reclamos"><h2 className="text-xl font-bold text-brand-black">Reclamos</h2><p className="mt-2">Puedes presentar un reclamo mediante el <a href={siteConfig.complaintsUrl} target="_blank" rel="noopener noreferrer" className="underline">Libro de Reclamaciones</a>. Consulta también los <Link href="/terminos-y-condiciones" className="underline">términos y condiciones</Link>.</p></section>
       </div>

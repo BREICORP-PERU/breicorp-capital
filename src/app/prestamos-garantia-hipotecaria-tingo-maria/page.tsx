@@ -3,6 +3,7 @@ import { ArrowUpRight, MapPin } from "lucide-react";
 import EditorialImage from "@/components/ui/EditorialImage";
 import VisualSelector from "@/components/ui/VisualSelector";
 import { photos } from "@/data/photos";
+import { mortgageAmountRange, mortgageCreditReportPolicy, mortgageTermsHref } from "@/data/mortgageTerms";
 import Button from "@/components/ui/Button";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Accordion, { AccordionItemData } from "@/components/ui/Accordion";
@@ -136,8 +137,7 @@ const faqItems: AccordionItemData[] = [
     id: "infocorp",
     question:
       "Estoy reportado en Infocorp o en la SBS. ¿Puedo solicitar financiamiento?",
-    answer:
-      "Sí. Nuestro financiamiento privado con garantía hipotecaria tiene un proceso de evaluación diferente al bancario. No nos basamos exclusivamente en el historial crediticio, sino en la solidez del inmueble como respaldo. Si tienes una propiedad inscrita en SUNARP, puedes solicitar una evaluación sin compromiso.",
+    answer: `Sí. ${mortgageCreditReportPolicy}`,
   },
   {
     id: "notaria",
@@ -245,6 +245,9 @@ export default function TingoMariaPage() {
             </Button>
           </div>
           <p className="flex items-start gap-2"><MapPin className="mt-1 size-4 shrink-0" aria-hidden="true" /> {siteConfig.address}</p>
+          <Link className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4" href={mortgageTermsHref}>
+            {mortgageAmountRange} · Ver costos
+          </Link>
         </div>
         <EditorialImage
           photo={photos.tingoMaria}

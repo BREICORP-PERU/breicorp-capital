@@ -3,6 +3,7 @@ import Button from "@/components/ui/Button";
 import EditorialImage from "@/components/ui/EditorialImage";
 import FAQStructuredData from "@/components/seo/FAQStructuredData";
 import { photos } from "@/data/photos";
+import { higherMortgageAmounts, mortgageAmountRange, mortgageCreditReportPolicy } from "@/data/mortgageTerms";
 import { siteConfig, whatsappHref } from "@/config/siteConfig";
 
 export default function FaqSection() {
@@ -11,13 +12,12 @@ export default function FaqSection() {
       id: "faq-1",
       question: "¿Qué monto puedo solicitar?",
       answer:
-        "El monto se determina tras evaluar la capacidad de pago y, cuando corresponda, la valoración del inmueble ofrecido.",
+        `${mortgageAmountRange}, sujeto a evaluación. ${higherMortgageAmounts} El monto aprobado depende de la capacidad de pago y la valoración del inmueble.`,
     },
     {
       id: "faq-2",
-      question: "¿Puedo solicitar evaluación si estoy reportado en INFOCORP?",
-      answer:
-        "Sí. Estar reportado en centrales de riesgo no impide solicitar una evaluación. Analizamos integralmente tu actividad económica actual y el respaldo inmobiliario.",
+      question: "¿Puedo solicitar una evaluación si estoy reportado en Infocorp o en la SBS?",
+      answer: `Sí. ${mortgageCreditReportPolicy}`,
     },
     {
       id: "faq-3",

@@ -1,4 +1,6 @@
 import { ArrowUpRight, Building2, FileCheck2, MapPin } from "lucide-react";
+import Link from "next/link";
+import { mortgageAmountRange, mortgageTermsHref } from "@/data/mortgageTerms";
 import Button from "@/components/ui/Button";
 import EditorialImage from "@/components/ui/EditorialImage";
 import { photos } from "@/data/photos";
@@ -41,7 +43,7 @@ export default function HeroSection() {
         <ul className="trust-strip" aria-label="Condiciones generales">
           <li><Building2 className="size-5" aria-hidden="true" /> Inmueble inscrito en SUNARP</li>
           <li><FileCheck2 className="size-5" aria-hidden="true" /> Formalización por escritura pública</li>
-          <li><span aria-hidden="true" className="font-bold">S/</span> Monto según evaluación</li>
+          <li><Link className="inline-flex min-h-11 items-center underline underline-offset-4" href={mortgageTermsHref}>{mortgageAmountRange}</Link></li>
         </ul>
       </div>
     </section>
