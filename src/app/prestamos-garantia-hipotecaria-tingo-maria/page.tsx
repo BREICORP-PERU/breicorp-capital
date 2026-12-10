@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import EditorialImage from "@/components/ui/EditorialImage";
+import HeroVideo from "@/components/ui/HeroVideo";
 import VisualSelector from "@/components/ui/VisualSelector";
 import { photos } from "@/data/photos";
 import { mortgageAmountRange, mortgageCreditReportPolicy, mortgageTermsHref } from "@/data/mortgageTerms";
@@ -249,12 +250,14 @@ export default function TingoMariaPage() {
             {mortgageAmountRange} · Ver costos
           </Link>
         </div>
-        <EditorialImage
-          photo={photos.tingoMaria}
-          className="tingo-hero-photo"
-          sizes="(min-width: 1440px) 656px, (min-width: 1024px) 50vw, (min-width: 768px) 44vw, 92vw"
-          preload
-        />
+        <HeroVideo src="/videos/tingo-maria.mp4" title="Vista panorámica de Tingo María">
+          <EditorialImage
+            photo={photos.tingoMaria}
+            className="tingo-hero-photo"
+            sizes="(min-width: 1440px) 656px, (min-width: 1024px) 50vw, (min-width: 768px) 44vw, 92vw"
+            preload
+          />
+        </HeroVideo>
       </section>
 
       <section className="editorial-section tone-sand" aria-labelledby="coverage-heading">

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { mortgageAmountRange, mortgageTermsHref } from "@/data/mortgageTerms";
 import Button from "@/components/ui/Button";
 import EditorialImage from "@/components/ui/EditorialImage";
+import HeroVideo from "@/components/ui/HeroVideo";
 import { photos } from "@/data/photos";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { siteConfig, whatsappHref } from "@/config/siteConfig";
@@ -31,12 +32,14 @@ export default function HeroSection() {
             </div>
           </div>
           <figure className="hero-figure">
-            <EditorialImage
-              photo={photos.house}
-              className="hero-photo"
-              sizes="(min-width: 1440px) 656px, (min-width: 1024px) 50vw, 92vw"
-              preload
-            />
+            <HeroVideo src="/videos/portada.mp4" title="Vivienda con respaldo inmobiliario">
+              <EditorialImage
+                photo={photos.house}
+                className="hero-photo"
+                sizes="(min-width: 1440px) 656px, (min-width: 1024px) 50vw, 92vw"
+                preload
+              />
+            </HeroVideo>
             <figcaption><MapPin className="size-4 text-brand-orange" aria-hidden="true" /> Atención en Tingo María y Huánuco</figcaption>
           </figure>
         </div>

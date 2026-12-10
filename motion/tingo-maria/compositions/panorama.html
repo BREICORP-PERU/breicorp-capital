@@ -1,0 +1,162 @@
+<template>
+  <style>
+    @font-face {
+      font-family: Geist;
+      src: url("assets/fonts/geist-latin.woff2") format("woff2");
+      font-weight: 100 900;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: Geist, sans-serif;
+      color: var(--tinta, #121417);
+    }
+
+    #tingo-plate {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    #tingo-camera {
+      position: absolute;
+      inset: 0;
+    }
+
+    #tingo-camera img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 48%;
+    }
+
+    #tingo-place,
+    #tingo-office {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+
+    .tingo-card {
+      position: absolute;
+      left: 154px;
+      box-sizing: border-box;
+      background: var(--crema, #FFF8F0);
+      border-left: 6px solid var(--naranja, #EE3C06);
+      border-radius: 0 13px 13px 0;
+      box-shadow: 0 10px 30px rgb(18 20 23 / .22);
+    }
+
+    #tingo-place-card {
+      bottom: 132px;
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding: 22px 29px 24px 24px;
+    }
+
+    #tingo-place-name,
+    #tingo-province,
+    #tingo-address,
+    .tingo-capital {
+      display: block;
+      margin: 0;
+      line-height: 1.05;
+    }
+
+    #tingo-place-name {
+      font-size: 46px;
+      font-weight: 750;
+      letter-spacing: -.045em;
+    }
+
+    #tingo-province {
+      font-size: 25px;
+      font-weight: 570;
+    }
+
+    .tingo-separator {
+      font-size: 32px;
+      color: var(--naranja, #EE3C06);
+      font-weight: 750;
+    }
+
+    #tingo-office-card {
+      bottom: 132px;
+      padding: 24px 29px 24px 24px;
+    }
+
+    .tingo-logo {
+      width: 186px;
+      display: flex;
+      flex-direction: column;
+      align-items: end;
+      gap: 3px;
+      margin-bottom: 14px;
+    }
+
+    .tingo-logo img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .tingo-capital {
+      font-size: 19px;
+      font-weight: 750;
+      letter-spacing: .28em;
+    }
+
+    #tingo-address {
+      font-size: 33px;
+      font-weight: 620;
+      letter-spacing: -.025em;
+    }
+  </style>
+  <div id="root" data-composition-id="panorama-tingo" data-width="960" data-height="720">
+    <div id="tingo-plate" class="clip" data-start="0" data-duration="8" data-track-index="0" data-layout-allow-overflow>
+      <div id="tingo-camera">
+        <img src="assets/Panorama-Tingo-Maria.webp" data-var-src="panorama" alt="Vista panorámica de Tingo María">
+      </div>
+    </div>
+    <div id="tingo-place" class="clip" data-start="3" data-duration="3" data-track-index="1">
+      <div id="tingo-place-card" class="tingo-card">
+        <p id="tingo-place-name" data-var-text="localidad">Tingo María</p>
+        <span class="tingo-separator" aria-hidden="true">·</span>
+        <p id="tingo-province" data-var-text="provincia">Leoncio Prado</p>
+      </div>
+    </div>
+    <div id="tingo-office" class="clip" data-start="6" data-duration="2" data-track-index="1">
+      <div id="tingo-office-card" class="tingo-card">
+        <div class="tingo-logo" aria-label="BREICORP CAPITAL">
+          <img src="assets/LOGOTIPO.webp" data-var-src="logotipo" alt="">
+          <span class="tingo-capital">CAPITAL</span>
+        </div>
+        <p id="tingo-address" data-var-text="direccion">Av. Tito Jaime 642</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#tingo-camera",
+      { scale: 1.1, x: 30, y: -3 },
+      { scale: 1.06, x: -16, y: 0, duration: 3.2, ease: "power2.inOut" },
+      0,
+    );
+    tl.fromTo(
+      "#tingo-place-card",
+      { x: -14, opacity: 0 },
+      { x: 0, opacity: 1, duration: 0.34, ease: "power3.out" },
+      3,
+    );
+    tl.to("#tingo-place-card", { opacity: 0, duration: 0.14, ease: "power2.in" }, 5.86);
+    tl.to({}, { duration: 8 }, 0);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["panorama-tingo"] = tl;
+  </script>
+</template>
