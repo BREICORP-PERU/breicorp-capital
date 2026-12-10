@@ -36,11 +36,11 @@ export default function ServicesSection() {
         <div className="section-intro">
           <h2>Soluciones de financiamiento e inversión</h2>
         </div>
-        <div className="solutions-grid">
+        <div className="solutions-grid home-solutions">
           {services.map((service) => (
             <article className="solution-card" key={service.href}>
               <Link className="solution-link" href={service.href}>
-                <EditorialImage photo={service.photo} decorative sizes="(min-width: 1440px) 412px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw" />
+                <EditorialImage photo={service.photo} decorative sizes={service.href === "/prestamos-garantia-hipotecaria" ? "(min-width: 1440px) 740px, (min-width: 900px) 56vw, 94vw" : "(min-width: 1440px) 500px, (min-width: 900px) 38vw, (min-width: 640px) 46vw, 94vw"} />
                 <div className="solution-title">
                   <h3>{service.title}</h3>
                   <ArrowUpRight className="size-5 shrink-0" aria-hidden="true" />

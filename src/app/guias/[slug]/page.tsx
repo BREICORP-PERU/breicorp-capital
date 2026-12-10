@@ -165,9 +165,9 @@ export default async function GuideDetailPage({ params }: Props) {
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-10 space-y-10">
+      <div className="reading-layout max-w-4xl mx-auto px-4 sm:px-6 pt-10 space-y-10">
         {/* Encabezado del artículo */}
-        <header className="space-y-4">
+        <header className="reading-header space-y-4">
           <div className="flex flex-wrap items-center gap-3 text-xs">
             <span className="rounded-full bg-[#F3E7DC] px-3 py-1 font-semibold text-brand-black">
               {guide.category}
@@ -218,7 +218,7 @@ export default async function GuideDetailPage({ params }: Props) {
         )}
 
         {/* Secciones del artículo */}
-        <div className="max-w-[70ch] space-y-10 text-brand-black leading-relaxed">
+        <div className="reading-content max-w-[70ch] space-y-10 text-brand-black leading-relaxed">
           {guide.sections.map((sec, idx) => (
             <section key={idx} id={`tema-${idx + 1}`} className="space-y-4">
               <h2 className="text-2xl font-bold text-[#111111] tracking-tight">
@@ -242,7 +242,7 @@ export default async function GuideDetailPage({ params }: Props) {
               )}
 
               {sec.highlight && (
-                <div className="p-4 rounded-xl bg-[#FAF6ED] border-l-4 border-[#C6A15B] text-sm text-neutral-800 font-medium">
+                <div className="p-4 rounded-xl bg-[var(--paper-deep)] border border-[var(--line)] text-sm text-neutral-800 font-medium">
                   {sec.highlight}
                 </div>
               )}
@@ -253,7 +253,7 @@ export default async function GuideDetailPage({ params }: Props) {
         {/* CTA Intermedio de Conversión a WhatsApp */}
         <div className="my-12 p-8 rounded-3xl bg-[#111111] text-white space-y-4 text-center sm:text-left sm:flex sm:items-center sm:justify-between sm:gap-6">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-black">
+            <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-paper">
               <ShieldCheck className="w-4 h-4" />
               Evaluación Gratuita
             </div>

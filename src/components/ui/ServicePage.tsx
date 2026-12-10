@@ -17,13 +17,15 @@ export function ServiceHero({
       <nav className="breadcrumb" aria-label="Ruta de navegación">
         <div className="site-shell"><Link href="/">Inicio</Link><span aria-hidden="true"> / </span>{title}</div>
       </nav>
-      <header className="site-shell inner-hero editorial-split">
-        <div className="section-intro section-intro-inline">
-          <h1 className="page-headline">{title}</h1>
-          <p>{description}</p>
-          <Button href={contact} isExternal size="lg">Consultar por WhatsApp</Button>
+      <header className="commercial-hero">
+        <div className="site-shell inner-hero editorial-split">
+          <div className="section-intro section-intro-inline">
+            <h1 className="page-headline">{title}</h1>
+            <p>{description}</p>
+            <Button href={contact} isExternal size="lg">Consultar por WhatsApp</Button>
+          </div>
+          <EditorialImage photo={photo} sizes="(min-width: 1440px) 710px, (min-width: 768px) 54vw, 94vw" preload />
         </div>
-        <EditorialImage photo={photo} preload />
       </header>
     </>
   );
@@ -41,7 +43,7 @@ export function ServiceDetail({
   children: ReactNode;
 }) {
   return (
-    <section className="editorial-split" aria-labelledby={id}>
+    <section className="editorial-split service-chapter" aria-labelledby={id}>
       <div className="space-y-4">
         <h2 id={id}>{title}</h2>
         {children}

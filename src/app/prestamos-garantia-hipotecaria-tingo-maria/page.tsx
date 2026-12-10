@@ -2,7 +2,8 @@ import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import EditorialImage from "@/components/ui/EditorialImage";
 import HeroVideo from "@/components/ui/HeroVideo";
-import VisualSelector from "@/components/ui/VisualSelector";
+import IllustratedProcess from "@/components/ui/IllustratedProcess";
+import EditorialMotion from "@/components/ui/EditorialMotion";
 import { photos } from "@/data/photos";
 import { mortgageAmountRange, mortgageCreditReportPolicy, mortgageTermsHref } from "@/data/mortgageTerms";
 import Button from "@/components/ui/Button";
@@ -194,12 +195,14 @@ const services = [
 
 const steps = [
   {
+    id: "consulta-por-whatsapp-tingo",
     label: "Consulta por WhatsApp",
     title: "Consulta por WhatsApp",
     photo: photos.initialConsultation,
     description: `Escríbenos al ${siteConfig.contact.whatsappDisplay} desde Tingo María o cualquier distrito de Leoncio Prado. Te respondemos en el horario de atención.`,
   },
   {
+    id: "evaluacion-sunarp-tingo",
     label: "Pre-evaluación SUNARP",
     title: "Pre-evaluación SUNARP",
     photo: photos.property,
@@ -207,13 +210,15 @@ const steps = [
       "Revisamos la partida registral de tu inmueble en SUNARP Tingo María. Verificamos cargas, titularidad y estado registral. Sin costo ni compromiso.",
   },
   {
+    id: "visita-a-oficina-tingo",
     label: "Visita a Oficina",
     title: "Visita a Oficina",
-    photo: photos.investment,
+    photo: photos.directAdvice,
     description:
       "Coordinamos una reunión presencial en nuestra oficina de Av. Tito Jaime 642 o de forma virtual si lo prefieres. Revisamos tu caso en detalle.",
   },
   {
+    id: "formalizacion-notarial-tingo",
     label: "Formalización Notarial",
     title: "Formalización Notarial",
     photo: photos.documents,
@@ -227,6 +232,7 @@ export default function TingoMariaPage() {
 
   return (
     <>
+      <EditorialMotion />
       <TingoMariaStructuredData />
       <nav className="breadcrumb" aria-label="Ruta de navegación">
         <div className="site-shell">
@@ -235,29 +241,33 @@ export default function TingoMariaPage() {
         </div>
       </nav>
 
-      <section id="inicio-tingo-maria" className="site-shell inner-hero editorial-split tingo-hero">
-        <div className="section-intro section-intro-inline">
+      <section id="inicio-tingo-maria" className="site-shell inner-hero tingo-hero">
+        <div className="tingo-hero-copy">
           <h1 className="page-headline">Préstamos con garantía hipotecaria en Tingo María</h1>
-          <p>Financiamiento privado para empresarios y comerciantes de Leoncio Prado. Evaluamos tu solicitud con el respaldo de un inmueble inscrito en SUNARP.</p>
-          <div className="action-row">
-            <Button href={whatsappUrl} isExternal size="lg">Solicitar evaluación gratuita</Button>
-            <Button href="/prestamos-garantia-hipotecaria" variant="outline" size="lg" icon={<ArrowUpRight className="size-4" />}>
-              Ver requisitos
-            </Button>
+          <div className="section-intro section-intro-inline">
+            <p>Financiamiento privado para empresarios y comerciantes de Leoncio Prado. Evaluamos tu solicitud con el respaldo de un inmueble inscrito en SUNARP.</p>
+            <div className="action-row">
+              <Button href={whatsappUrl} isExternal size="lg">Solicitar evaluación gratuita</Button>
+              <Button href="/prestamos-garantia-hipotecaria" variant="outline" size="lg" icon={<ArrowUpRight className="size-4" />}>
+                Ver requisitos
+              </Button>
+            </div>
           </div>
-          <p className="flex items-start gap-2"><MapPin className="mt-1 size-4 shrink-0" aria-hidden="true" /> {siteConfig.address}</p>
-          <Link className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4" href={mortgageTermsHref}>
-            {mortgageAmountRange} · Ver costos
-          </Link>
         </div>
         <HeroVideo src="/videos/tingo-maria.mp4" title="Vista panorámica de Tingo María">
           <EditorialImage
             photo={photos.tingoMaria}
             className="tingo-hero-photo"
-            sizes="(min-width: 1440px) 656px, (min-width: 1024px) 50vw, (min-width: 768px) 44vw, 92vw"
+            sizes="(min-width: 1440px) 1280px, 94vw"
             preload
           />
         </HeroVideo>
+        <div className="tingo-hero-meta">
+          <p><MapPin className="size-4 shrink-0" aria-hidden="true" /> {siteConfig.address}</p>
+          <Link className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4" href={mortgageTermsHref}>
+            {mortgageAmountRange} · Ver costos
+          </Link>
+        </div>
       </section>
 
       <section className="editorial-section tone-sand" aria-labelledby="coverage-heading">
@@ -301,10 +311,10 @@ export default function TingoMariaPage() {
         </div>
       </section>
 
-      <section className="editorial-section tone-sand" aria-labelledby="process-heading">
+      <section className="editorial-section tone-sand process-section" aria-labelledby="process-heading">
         <div className="site-shell">
           <SectionHeading id="process-heading" title="El proceso en cuatro pasos" align="left" className="mb-8" />
-          <VisualSelector label="Pasos para solicitar financiamiento en Tingo María" options={steps} sequence />
+          <IllustratedProcess label="Pasos para solicitar financiamiento en Tingo María" stages={steps} />
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             <section className="space-y-3 border-t border-[var(--line)] pt-5" aria-labelledby="datos-consulta-whatsapp">
               <h3 id="datos-consulta-whatsapp" className="text-xl font-bold">¿Qué datos necesito para iniciar la evaluación en Tingo María por WhatsApp?</h3>
@@ -339,7 +349,7 @@ export default function TingoMariaPage() {
             <p>Atención presencial y virtual. Si la operación avanza, la escritura pública se formaliza ante notaría.</p>
             <div className="action-row">
               <Button href={whatsappUrl} isExternal size="lg">Solicitar evaluación gratuita</Button>
-              <Button href="/prestamos-garantia-hipotecaria" variant="outline" size="lg">Ver requisitos generales</Button>
+              <Button href="/prestamos-garantia-hipotecaria" variant="outline-light" size="lg">Ver requisitos generales</Button>
             </div>
             <p className="contact-note">{siteConfig.address} · {siteConfig.contact.schedule}</p>
             <a className="inline-flex min-h-11 items-center font-semibold underline" href={whatsappUrl} target="_blank" rel="noopener noreferrer">{siteConfig.contact.whatsappDisplay}</a>

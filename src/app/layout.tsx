@@ -7,6 +7,7 @@ import MobileBottomNav from "@/components/layout/MobileBottomNav";
 import CookieConsent from "@/components/analytics/CookieConsent";
 import { siteConfig } from "@/config/siteConfig";
 import "./globals.css";
+import "./editorial.css";
 
 const geistSans = localFont({
   src: "./fonts/geist-latin.woff2",

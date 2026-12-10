@@ -52,7 +52,7 @@ export default function FinanciamientoEmpresarialPage() {
             El monto, plazo, tasas y gastos se definen en la propuesta y documentación de cada operación, tras evaluar el caso.
           </p>
         </ServiceDetail>
-        <ServiceDetail id="capital-de-trabajo-y-mercaderia" title="¿Puedo usar el financiamiento para comprar mercadería, equipos o cubrir capital de trabajo?" photo={photos.business}>
+        <ServiceDetail id="capital-de-trabajo-y-mercaderia" title="¿Puedo usar el financiamiento para comprar mercadería, equipos o cubrir capital de trabajo?" photo={photos.conversation}>
           <p>Puedes solicitar una evaluación para comprar mercadería o equipos, o para cubrir capital de trabajo, con el respaldo de un inmueble inscrito en SUNARP.</p>
           <p>Al consultar, indica cuánto necesitas y qué gastos de tu negocio quieres cubrir. El equipo evalúa la capacidad de pago y la viabilidad de la garantía antes de presentarte condiciones.</p>
           <div className="flex flex-wrap gap-x-5">
@@ -60,7 +60,7 @@ export default function FinanciamientoEmpresarialPage() {
             <Link className="inline-flex min-h-11 items-center font-semibold underline" href={mortgageTermsHref}>Ver montos y costos del préstamo</Link>
           </div>
         </ServiceDetail>
-        <ServiceDetail id="proceso-empresarial" title="Cómo iniciar" photo={photos.conversation}>
+        <ServiceDetail id="proceso-empresarial" title="Cómo iniciar" photo={photos.initialConsultation}>
           <ol className="list-decimal pl-6 space-y-2 text-neutral-700">
             <li>Describe tu negocio y el financiamiento que necesitas por WhatsApp.</li>
             <li>Recibe orientación sobre la información necesaria para evaluar tu caso.</li>

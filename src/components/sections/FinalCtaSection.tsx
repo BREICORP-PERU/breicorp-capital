@@ -22,13 +22,13 @@ export default function FinalCtaSection() {
             >
               Solicitar evaluación
             </Button>
-            <Button href="/inversionistas" variant="outline" icon={<ArrowUpRight className="size-4" />} size="lg">
+            <Button href="/inversionistas" variant="outline-light" icon={<ArrowUpRight className="size-4" />} size="lg">
               Quiero invertir
             </Button>
           </div>
           <p className="contact-note">Toda operación está sujeta a evaluación, disponibilidad de capital y formalización contractual.</p>
         </div>
-        <EditorialImage photo={photos.business} className="feature-photo" />
+        <EditorialImage photo={photos.directAdvice} className="feature-photo" />
       </div>
     </section>
   );

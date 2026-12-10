@@ -14,7 +14,7 @@ export default function HeroSection() {
       <div className="site-shell">
         <div className="hero-grid">
           <div className="hero-copy">
-            <h1>Financiamiento con respaldo inmobiliario.</h1>
+            <h1>Financiamiento con respaldo inmobiliario<span aria-hidden="true">.</span></h1>
             <p>Obtén liquidez para capital de trabajo, consolidación o expansión. Evaluamos tu caso con el respaldo de un inmueble inscrito en SUNARP.</p>
             <div className="action-row">
               <Button
@@ -36,14 +36,14 @@ export default function HeroSection() {
               <EditorialImage
                 photo={photos.house}
                 className="hero-photo"
-                sizes="(min-width: 1440px) 656px, (min-width: 1024px) 50vw, 92vw"
+                sizes="(min-width: 1640px) 920px, (min-width: 1024px) 58vw, 100vw"
                 preload
               />
             </HeroVideo>
-            <figcaption><MapPin className="size-4 text-brand-orange" aria-hidden="true" /> Atención en Tingo María y Huánuco</figcaption>
+            <figcaption><Link href="/prestamos-garantia-hipotecaria-tingo-maria#inicio-tingo-maria"><MapPin className="size-4 text-brand-orange" aria-hidden="true" /> Atención en Tingo María y Huánuco</Link></figcaption>
           </figure>
         </div>
-        <ul className="trust-strip" aria-label="Condiciones generales">
+        <ul className="site-shell trust-strip" aria-label="Condiciones generales">
           <li><Building2 className="size-5" aria-hidden="true" /> Inmueble inscrito en SUNARP</li>
           <li><FileCheck2 className="size-5" aria-hidden="true" /> Formalización por escritura pública</li>
           <li><Link className="inline-flex min-h-11 items-center underline underline-offset-4" href={mortgageTermsHref}>{mortgageAmountRange}</Link></li>

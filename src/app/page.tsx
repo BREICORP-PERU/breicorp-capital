@@ -6,10 +6,13 @@ import WhyChooseUsSection from "@/components/sections/WhyChooseUsSection";
 import AboutUsSection from "@/components/sections/AboutUsSection";
 import FaqSection from "@/components/sections/FaqSection";
 import FinalCtaSection from "@/components/sections/FinalCtaSection";
+import LocalSection from "@/components/sections/LocalSection";
+import EditorialMotion from "@/components/ui/EditorialMotion";
 
 export default function HomePage() {
   return (
     <>
+      <EditorialMotion />
       {/* SECCIÓN 1 — HERO */}
       <HeroSection />
 
@@ -18,6 +21,8 @@ export default function HomePage() {
 
       {/* SECCIÓN 3 — ¿CÓMO FUNCIONA? */}
       <HowItWorksSection />
+
+      <LocalSection />
 
       {/* SECCIÓN 4 — ¿POR QUÉ BREICORP CAPITAL? */}
       <WhyChooseUsSection />

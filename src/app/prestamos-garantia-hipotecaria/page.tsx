@@ -40,7 +40,7 @@ export default function PrestamosGarantiaHipotecariaPage() {
       <ServiceHero
         title="Préstamos con garantía hipotecaria"
         description="BREICORP CAPITAL gestiona y evalúa posibles operaciones de financiamiento respaldadas por un inmueble. La aprobación y las condiciones dependen de la evaluación de cada caso."
-        photo={photos.house}
+        photo={photos.mortgageHome}
         contact={whatsappHref("Hola BREICORP CAPITAL, deseo consultar sobre financiamiento con garantía hipotecaria.")}
       />
       <div className="site-shell service-details">
@@ -49,10 +49,10 @@ export default function PrestamosGarantiaHipotecariaPage() {
           <p>Se revisan la situación legal y registral, el valor del inmueble y la capacidad de pago del solicitante. Se evalúan casas, departamentos, locales comerciales y terrenos.</p>
           <p>{mortgageCreditReportPolicy}</p>
         </ServiceDetail>
-        <section className="space-y-4" aria-labelledby="montos-y-costos">
+        <section className="mortgage-costs space-y-4" aria-labelledby="montos-y-costos">
           <h2 id="montos-y-costos">¿Cuánto puedo solicitar y cuánto cuesta el préstamo?</h2>
           <p>{mortgageAmountRange}, sujeto a evaluación y aprobación. {higherMortgageAmounts}</p>
-          <table className="w-full max-w-3xl border-collapse text-left text-sm sm:text-base">
+          <table className="mortgage-rate-table w-full border-collapse text-left text-sm sm:text-base">
             <caption className="pb-2 text-left font-semibold">Tasas de interés mensual por monto solicitado</caption>
             <thead className="bg-[var(--paper-deep)]">
               <tr>

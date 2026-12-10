@@ -358,7 +358,6 @@ body {
 
   .inner-hero { padding-block: clamp(2.7rem, 5vw, 5rem); }
   .inner-hero .editorial-image { aspect-ratio: 5 / 4; }
-  .inner-hero .tingo-hero-photo { aspect-ratio: 8 / 5; }
   .tingo-hero-photo img { object-position: center 62%; }
   .inner-hero p { max-width: 58ch; }
   .breadcrumb { padding-block: .9rem; border-bottom: 1px solid var(--line); color: var(--ink-muted); font-size: .875rem; }
@@ -398,9 +397,7 @@ body {
 }
 
 @media (min-width: 1024px) {
-  .hero-grid,
-  .tingo-hero { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); }
-  .inner-hero .tingo-hero-photo { aspect-ratio: 5 / 3; }
+  .hero-grid { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); }
   .solutions-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .values-block dl { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }

@@ -70,19 +70,19 @@ export default function GuiasIndexPage() {
         <div className="site-shell"><Link href="/">Inicio</Link><span aria-hidden="true"> / </span>Guías</div>
       </nav>
 
-      <header className="site-shell inner-hero editorial-split">
+      <header className="site-shell inner-hero editorial-split guide-hero">
         <div className="section-intro section-intro-inline">
           <h1 className="page-headline">Guías de financiamiento con garantía hipotecaria</h1>
           <p>Consulta los requisitos de SUNARP, el proceso notarial y las alternativas para financiar tu proyecto.</p>
           <Button href="#guias-destacadas" variant="outline">Explorar las guías</Button>
         </div>
-        <EditorialImage photo={photos.property} preload />
+        <EditorialImage photo={photos.documents} sizes="(min-width: 1440px) 720px, (min-width: 768px) 54vw, 94vw" preload />
       </header>
 
       <section id="guias-destacadas" className="editorial-section tone-sand">
         <div className="site-shell">
           <div className="section-intro"><h2>Guías destacadas</h2></div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="guide-library">
             {guides.map((guide) => <GuideCard key={guide.slug} guide={guide} />)}
           </div>
         </div>

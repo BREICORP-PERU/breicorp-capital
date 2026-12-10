@@ -2,7 +2,7 @@ export type Photo = { src: string; alt: string };
 
 export const photos = {
   house: { src: "/images/hero-propiedad.jpg", alt: "Casa contemporánea rodeada de árboles" },
-  property: { src: "/images/arquitectura.jpg", alt: "Fachada de concreto blanco con jardín y ventanas amplias" },
+  property: { src: "/images/vivienda-familiar.webp", alt: "Casa familiar de dos pisos con balcón, plantas y cerros verdes al fondo" },
   mortgageHome: { src: "/images/vivienda-garantia-hipotecaria.webp", alt: "Vivienda de dos pisos con jardín y colinas al fondo" },
   tingoMaria: { src: "/images/Panorama-Tingo-Maria.webp", alt: "Vista panorámica de Tingo María" },
   tingoMariaTeam: { src: "/images/equipo-breicorp-tingo-maria.webp", alt: "Equipo de BREICORP junto a su puesto en una feria en Tingo María" },

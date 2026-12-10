@@ -1,6 +1,6 @@
 # Diseño de BREICORP CAPITAL
 
-La portada ayuda a entender cómo funciona el financiamiento con respaldo inmobiliario. La página de Tingo María muestra dónde se atiende y permite iniciar una consulta.
+Las páginas comerciales ayudan a entender qué financiamiento puede solicitar el visitante, cómo se evalúa una operación y cómo hablar con BREICORP CAPITAL. La dirección visual es editorial, con foco en las fotografías y en la atención en Tingo María.
 
 ## Color y tipografía
 
@@ -17,10 +17,11 @@ Usar Geist para todo el sitio. Los titulares van alineados a la izquierda, con p
 
 ## Composición e interacción
 
-- En escritorio, el titular y las acciones ocupan la columna izquierda y la fotografía domina la derecha. En móvil, el texto y las acciones aparecen primero.
-- La portada muestra una vivienda y una indicación de la zona de atención. La página local usa la panorámica de Tingo María y conserva la dirección junto a los botones de contacto.
-- Las tarjetas de soluciones de la portada comparten encuadre y alineación de títulos. Cada una usa la imagen de su servicio.
-- Al cambiar de opción en un selector, aplicar una transición de opacidad de 180 ms a la nueva foto. El texto se actualiza de inmediato. Con la preferencia de movimiento reducido, la imagen cambia al instante.
+- La foto principal de Inicio llega al borde y ocupa más espacio que el texto en escritorio. En móvil, el titular y las acciones preceden a la foto. La panorámica de Tingo María ocupa todo el ancho del contenido bajo el titular y los datos de atención.
+- Dar prioridad visual a la solución hipotecaria y alternar encuadres y posiciones de texto a lo largo del recorrido. Cada solución usa una foto propia. Usar la panorámica y la dirección en el acceso local de Inicio, y una superficie oscura al cerrar con las acciones de contacto.
+- Presentar las etapas del proceso como pasos ilustrados. El índice queda visible en escritorio y señala la etapa que entra en pantalla. Cada paso se puede plegar con su encabezado y tiene un enlace directo.
+- Las tablas muestran el monto junto a su tasa. Los artículos tienen una columna de lectura de hasta 70 caracteres y los formularios, una superficie blanca y estable.
+- Animar una vez la entrada de la foto principal, las imágenes de las etapas y la panorámica al desplazarse. Usar transformaciones y opacidad, con una duración de 400 a 750 ms. El contenido permanece visible con movimiento reducido o sin JavaScript. Los clips se cargan al pulsar reproducir.
 - Mantener el foco visible y las áreas de interacción de al menos 44 px de alto.
 
 La jerarquía editorial y el uso de superficies cálidas toman como referencia las guías de Mastercard y Oura. [awesome-design-md](https://github.com/VoltAgent/awesome-design-md)

@@ -121,7 +121,7 @@ export default function InversionistasPage() {
         <div className="site-shell"><Link href="/">Inicio</Link><span aria-hidden="true"> / </span>Inversionistas</div>
       </nav>
 
-      <section className="site-shell inner-hero editorial-split">
+      <section className="site-shell inner-hero editorial-split investment-hero">
         <div className="section-intro section-intro-inline">
           <h1 className="page-headline">Inversión con respaldo inmobiliario</h1>
           <p>Conoce cómo participar en operaciones privadas de financiamiento respaldadas por inmuebles e instrumentadas según las condiciones de cada operación.</p>
@@ -135,7 +135,7 @@ export default function InversionistasPage() {
         <EditorialImage photo={photos.investment} preload />
       </section>
 
-      <section className="editorial-section tone-sand" aria-labelledby="modelo-inversion">
+      <section className="editorial-section tone-sand investment-model" aria-labelledby="modelo-inversion">
         <div className="site-shell editorial-split">
           <EditorialImage photo={photos.conversation} />
           <div>
@@ -176,7 +176,7 @@ export default function InversionistasPage() {
         </div>
       </section>
 
-      <section id="formulario" className="editorial-section tone-sand" aria-labelledby="consulta-inversion">
+      <section id="formulario" className="editorial-section investment-form-section" aria-labelledby="consulta-inversion">
         <div className="site-shell editorial-split items-start">
           <div>
             <SectionHeading
