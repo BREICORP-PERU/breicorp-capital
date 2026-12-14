@@ -129,7 +129,7 @@ export default function CookieConsent() {
       <h2 id="cookie-consent-title" className="text-lg font-bold">Medición del sitio</h2>
       <p id="cookie-consent-description" className="mt-2 text-sm leading-relaxed text-neutral-700">
         Podemos cargar Google Analytics para medir el uso del sitio. La medición es opcional y permanecerá desactivada hasta que la aceptes. Puedes cambiar tu decisión cuando quieras. Lee la{" "}
-        <Link href="/politica-de-cookies" className="font-semibold underline underline-offset-2">política de cookies</Link>.
+        <Link href="/politica-de-cookies" prefetch={false} className="font-semibold underline underline-offset-2">política de cookies</Link>.
       </p>
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:justify-end">
         <button type="button" onClick={() => saveChoice("rejected")} className="min-h-11 rounded-lg border border-neutral-400 px-5 py-2 text-sm font-semibold text-neutral-900 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B83208]">

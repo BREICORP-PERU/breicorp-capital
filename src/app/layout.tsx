@@ -8,12 +8,14 @@ import CookieConsent from "@/components/analytics/CookieConsent";
 import { siteConfig } from "@/config/siteConfig";
 import "./globals.css";
 import "./editorial.css";
+import "./capital.css";
 
 const geistSans = localFont({
   src: "./fonts/geist-latin.woff2",
   variable: "--font-geist-sans",
   weight: "100 900",
   display: "swap",
+  preload: false,
 });
 
 export const viewport: Viewport = {
@@ -150,10 +152,11 @@ export default function RootLayout({
           }}
         />
         {/* Encabezado fijo superior para escritorio y móvil */}
+        <a href="#contenido" className="skip-content">Ir al contenido</a>
         <Header />
 
         {/* Contenido principal con espacio inferior reservado para la barra móvil */}
-        <main className="flex-1">
+        <main id="contenido" className="flex-1" tabIndex={-1}>
           {children}
         </main>
 

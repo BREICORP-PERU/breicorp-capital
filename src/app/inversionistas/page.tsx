@@ -123,7 +123,7 @@ export default function InversionistasPage() {
 
       <section className="site-shell inner-hero editorial-split investment-hero">
         <div className="section-intro section-intro-inline">
-          <h1 className="page-headline">Inversión con respaldo inmobiliario</h1>
+          <h1 className="page-headline">Invierte con visión. Decide con información.</h1>
           <p>Conoce cómo participar en operaciones privadas de financiamiento respaldadas por inmuebles e instrumentadas según las condiciones de cada operación.</p>
           <div className="action-row">
             <Button href="#formulario" size="lg" icon={<ArrowUpRight className="size-4" />}>Completar consulta</Button>

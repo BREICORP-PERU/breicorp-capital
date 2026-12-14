@@ -5,12 +5,13 @@ import EditorialImage from "./EditorialImage";
 import type { Photo } from "@/data/photos";
 
 export function ServiceHero({
-  title, description, photo, contact,
+  title, description, photo, contact, formHref,
 }: {
   title: string;
   description: string;
   photo: Photo;
   contact: string;
+  formHref?: string;
 }) {
   return (
     <>
@@ -22,7 +23,10 @@ export function ServiceHero({
           <div className="section-intro section-intro-inline">
             <h1 className="page-headline">{title}</h1>
             <p>{description}</p>
-            <Button href={contact} isExternal size="lg">Consultar por WhatsApp</Button>
+            <div className="action-row">
+              {formHref && <Button href={formHref} size="lg">Solicita tu evaluación</Button>}
+              <Button href={contact} isExternal size="lg" variant={formHref ? "outline-light" : "primary"}>Consultar por WhatsApp</Button>
+            </div>
           </div>
           <EditorialImage photo={photo} sizes="(min-width: 1440px) 710px, (min-width: 768px) 54vw, 94vw" preload />
         </div>

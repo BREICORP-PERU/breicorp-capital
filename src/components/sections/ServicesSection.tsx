@@ -7,21 +7,18 @@ import { whatsappHref } from "@/config/siteConfig";
 
 const services = [
   {
-    title: "Préstamos con garantía hipotecaria",
+    type: "Financiamiento",
+    title: "El capital que necesitas para crecer.",
+    action: "Ver financiamiento hipotecario",
     description: "Usa un inmueble inscrito en SUNARP como respaldo para solicitar financiamiento. El monto y las condiciones dependen de la evaluación.",
     href: "/prestamos-garantia-hipotecaria",
     photo: photos.mortgageHome,
     message: "Hola BREICORP CAPITAL, deseo consultar sobre un Crédito con Garantía Hipotecaria.",
   },
   {
-    title: "Financiamiento empresarial",
-    description: "Consulta opciones de capital de trabajo y crecimiento para tu negocio.",
-    href: "/financiamiento-empresarial",
-    photo: photos.business,
-    message: "Hola BREICORP CAPITAL, deseo consultar sobre un Crédito MYPE para mi negocio.",
-  },
-  {
-    title: "Oportunidades de inversión",
+    type: "Inversiones",
+    title: "Haz que tu capital encuentre nuevas oportunidades.",
+    action: "Conocer oportunidades",
     description: "Conoce cómo participar en operaciones privadas con respaldo inmobiliario, sujetas a disponibilidad y evaluación.",
     href: "/inversionistas",
     photo: photos.investment,
@@ -34,29 +31,29 @@ export default function ServicesSection() {
       <div className="site-shell">
         <span id="creditos" className="block" />
         <div className="section-intro">
-          <h2>Soluciones de financiamiento e inversión</h2>
+          <h2>Dos caminos, nuevas oportunidades.</h2>
         </div>
-        <div className="solutions-grid home-solutions">
+        <div className="capital-paths">
           {services.map((service) => (
-            <article className="solution-card" key={service.href}>
-              <Link className="solution-link" href={service.href}>
-                <EditorialImage photo={service.photo} decorative sizes={service.href === "/prestamos-garantia-hipotecaria" ? "(min-width: 1440px) 740px, (min-width: 900px) 56vw, 94vw" : "(min-width: 1440px) 500px, (min-width: 900px) 38vw, (min-width: 640px) 46vw, 94vw"} />
-                <div className="solution-title">
-                  <h3>{service.title}</h3>
-                  <ArrowUpRight className="size-5 shrink-0" aria-hidden="true" />
-                </div>
+            <article className="capital-path" key={service.href}>
+              <Link className="capital-path-photo" href={service.href} aria-label={service.action}>
+                <EditorialImage photo={service.photo} decorative sizes="(min-width: 1440px) 685px, (min-width: 768px) 50vw, 92vw" quality={65} />
               </Link>
-              <div className="solution-copy">
+              <div className="capital-path-copy">
+                <p className="capital-path-type">{service.type}</p>
+                <h3>{service.title}</h3>
                 <p>{service.description}</p>
-                {service.message && (
-                  <Button href={whatsappHref(service.message)} isExternal variant="outline" size="sm">
-                    Consultar por WhatsApp
-                  </Button>
-                )}
+                <Button href={service.href} variant={service.message ? "outline" : "outline-light"} icon={<ArrowUpRight size={17} />}>{service.action}</Button>
+                {service.message && <Button href={whatsappHref(service.message)} isExternal>Solicitar financiamiento</Button>}
               </div>
             </article>
           ))}
         </div>
+        <Link className="capital-business-link" href="/financiamiento-empresarial">
+          <EditorialImage photo={photos.business} decorative sizes="(min-width: 1200px) 144px, (min-width: 534px) 12vw, 64px" quality={65} />
+          <span><strong>Financiamiento empresarial</strong><span>Capital de trabajo, mercadería y equipos.</span></span>
+          <ArrowUpRight size={22} aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );

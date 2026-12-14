@@ -24,7 +24,7 @@ export default function Accordion({
   const accordionId = useId();
 
   return (
-    <div className={`divide-y divide-[#D9CEC2] border-y border-[#D9CEC2] ${className}`}>
+    <div className={`capital-accordion ${className}`}>
       {items.map((item) => {
         const isOpen = openId === item.id;
         const panelId = `${accordionId}-panel-${item.id}`;
@@ -52,7 +52,7 @@ export default function Accordion({
               role="region"
               aria-labelledby={headerId}
               hidden={!isOpen}
-              className="px-2 pb-5 text-base leading-relaxed text-[var(--ink-muted)] sm:px-4"
+              className="capital-answer px-2 pb-5 text-base leading-relaxed text-[var(--ink-muted)] sm:px-4"
             >
               {typeof item.answer === "string" ? <p>{item.answer}</p> : item.answer}
             </div>

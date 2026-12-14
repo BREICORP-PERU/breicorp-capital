@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -12,11 +12,35 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
+  const [hash, setHash] = useState("");
+  const [atHero, setAtHero] = useState(false);
   const creditWhatsAppUrl = whatsappHref(siteConfig.contact.whatsappDefaultMessage);
+
+  useEffect(() => {
+    function sync() {
+      setHash(window.location.hash);
+      setAtHero(pathname === "/" && window.scrollY < 24);
+    }
+    sync();
+    window.addEventListener("hashchange", sync);
+    window.addEventListener("scroll", sync, { passive: true });
+    return () => {
+      window.removeEventListener("hashchange", sync);
+      window.removeEventListener("scroll", sync);
+    };
+  }, [pathname]);
+
+  function current(href: string) {
+    if (href === pathname || (href === "/guias" && pathname.startsWith("/guias/"))) return "page";
+    if (pathname === "/" && href === `/${hash || "#inicio"}`) return "location";
+    return undefined;
+  }
 
   return (
     <header
       className="site-header"
+      data-home={pathname === "/"}
+      data-hero-top={pathname === "/" && atHero && !mobileMenuOpen}
       onKeyDown={(event) => {
         if (event.key === "Escape" && mobileMenuOpen) {
           setMobileMenuOpen(false);
@@ -31,7 +55,9 @@ export default function Header() {
             <Link
               key={item.href}
               href={item.href}
-              aria-current={item.href === pathname ? "page" : undefined}
+              prefetch={false}
+              aria-current={current(item.href)}
+              onClick={() => setHash(new URL(item.href, window.location.href).hash)}
             >
               {item.name}
             </Link>
@@ -66,8 +92,12 @@ export default function Header() {
             <Link
               key={item.href}
               href={item.href}
-              onClick={() => setMobileMenuOpen(false)}
-              aria-current={item.href === pathname ? "page" : undefined}
+              prefetch={false}
+              onClick={() => {
+                setHash(new URL(item.href, window.location.href).hash);
+                setMobileMenuOpen(false);
+              }}
+              aria-current={current(item.href)}
             >
               {item.name}
             </Link>

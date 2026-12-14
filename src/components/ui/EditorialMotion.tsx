@@ -24,8 +24,11 @@ export default function EditorialMotion() {
     const process = new IntersectionObserver((entries) => {
       const current = entries.find(({ isIntersecting }) => isIntersecting);
       if (!current) return;
-      links.forEach((link) => {
-        if (link.hash === `#${current.target.id}`) link.setAttribute("aria-current", "step");
+      links.forEach((link, index) => {
+        if (link.hash === `#${current.target.id}`) {
+          link.setAttribute("aria-current", "step");
+          link.closest<HTMLElement>("[data-process-nav]")?.style.setProperty("--process-progress", `${(index + 1) / links.length * 100}%`);
+        }
         else link.removeAttribute("aria-current");
       });
     }, { threshold: 0.5 });

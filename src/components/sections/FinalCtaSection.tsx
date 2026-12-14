@@ -7,11 +7,11 @@ import { siteConfig, whatsappHref } from "@/config/siteConfig";
 
 export default function FinalCtaSection() {
   return (
-    <section id="contacto" className="contact-band">
+    <section id="contacto" className="contact-band capital-close">
       <div className="site-shell editorial-split">
         <div className="section-intro section-intro-inline">
-          <h2>Hablemos de tu proyecto.</h2>
-          <p>Cuéntanos qué financiamiento necesitas y qué inmueble puedes ofrecer como respaldo. Te orientaremos sobre los siguientes pasos.</p>
+          <h2>Las grandes oportunidades comienzan con una decisión.</h2>
+          <p>Descubre cómo tu patrimonio o tu capital pueden abrirte nuevas posibilidades.</p>
           <div className="action-row">
             <Button
               href={whatsappHref(siteConfig.contact.whatsappDefaultMessage)}
@@ -20,7 +20,7 @@ export default function FinalCtaSection() {
               iconPosition="left"
               size="lg"
             >
-              Solicitar evaluación
+              Solicitar financiamiento
             </Button>
             <Button href="/inversionistas" variant="outline-light" icon={<ArrowUpRight className="size-4" />} size="lg">
               Quiero invertir
@@ -28,7 +28,7 @@ export default function FinalCtaSection() {
           </div>
           <p className="contact-note">Toda operación está sujeta a evaluación, disponibilidad de capital y formalización contractual.</p>
         </div>
-        <EditorialImage photo={photos.directAdvice} className="feature-photo" />
+        <EditorialImage photo={photos.city} className="feature-photo" />
       </div>
     </section>
   );

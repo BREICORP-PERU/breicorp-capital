@@ -6,6 +6,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   variant?: "primary" | "secondary" | "outline" | "outline-light" | "gold" | "ghost";
   size?: "sm" | "md" | "lg";
   href?: string;
+  prefetch?: boolean;
   isExternal?: boolean;
   isLoading?: boolean;
   icon?: React.ReactNode;
@@ -18,6 +19,7 @@ export default function Button({
   variant = "primary",
   size = "md",
   href,
+  prefetch,
   isExternal = false,
   isLoading = false,
   icon,
@@ -82,7 +84,7 @@ export default function Button({
       );
     }
     return (
-      <Link href={href} className={combinedClasses}>
+      <Link href={href} prefetch={prefetch} className={combinedClasses}>
         {content}
       </Link>
     );

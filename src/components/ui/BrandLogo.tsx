@@ -24,14 +24,17 @@ export default function BrandLogo({
   const config = {
     sm: {
       widthClass: "w-[116px]",
+      sizes: "116px",
       subText: "text-[9px] tracking-[0.28em]",
     },
     md: {
       widthClass: "w-[145px] sm:w-[155px]",
+      sizes: "(max-width: 420px) 116px, (min-width: 640px) 155px, 145px",
       subText: "text-[10px] sm:text-[11px] tracking-[0.30em]",
     },
     lg: {
       widthClass: "w-[175px] sm:w-[190px]",
+      sizes: "(min-width: 640px) 190px, 175px",
       subText: "text-[11px] tracking-[0.32em]",
     },
   }[size];
@@ -49,7 +52,8 @@ export default function BrandLogo({
           alt=""
           width={909}
           height={219}
-          priority={size === "md"}
+          sizes={config.sizes}
+          loading={size === "md" ? "eager" : undefined}
           className="block h-auto w-full object-contain"
         />
         {!hideText && (

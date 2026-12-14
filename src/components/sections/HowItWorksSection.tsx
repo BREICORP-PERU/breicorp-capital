@@ -8,8 +8,8 @@ export default function HowItWorksSection() {
     <section id="como-funciona" className="editorial-section tone-sand process-section">
       <div className="site-shell">
         <div className="section-intro">
-          <h2>¿Cómo funciona?</h2>
-          <p>Explora las etapas desde la primera consulta hasta la formalización.</p>
+          <h2>De tu propiedad a nuevas oportunidades.</h2>
+          <p>Consulta las etapas desde la evaluación hasta el desembolso, cuando corresponda.</p>
         </div>
         <IllustratedProcess label="Etapas del financiamiento" stages={[
           {
@@ -29,12 +29,26 @@ export default function HowItWorksSection() {
             photo: photos.property,
           },
           {
+            id: "condiciones-del-financiamiento",
+            label: "Presentación de condiciones",
+            title: "Revisa la propuesta antes de decidir",
+            description: "Si el caso avanza, la propuesta escrita identifica al prestamista y detalla el monto, el costo y los gastos aplicables.",
+            photo: photos.conversation,
+          },
+          {
             id: "formalizacion-y-desembolso",
-            label: "Formalización y desembolso",
-            title: "Revisa y formaliza las condiciones",
-            description: "Si ambas partes aceptan las condiciones y se cumplen los requisitos, se formalizan los documentos contractuales y notariales aplicables antes del desembolso acordado.",
+            label: "Formalización de la garantía",
+            title: "Documenta las condiciones acordadas",
+            description: "Si ambas partes aceptan y se cumplen los requisitos, se formalizan los documentos contractuales y notariales aplicables.",
             detail: "Inscripción registral cuando corresponda",
             photo: photos.documents,
+          },
+          {
+            id: "desembolso-del-capital",
+            label: "Desembolso del capital",
+            title: "Recibe el capital según lo acordado",
+            description: "El desembolso se realiza cuando se cumplen las condiciones pactadas para la operación.",
+            photo: photos.business,
           },
         ]} />
         <div className="section-action">

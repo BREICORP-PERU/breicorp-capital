@@ -21,7 +21,7 @@ export default function Footer() {
   const currentYear = 2026;
 
   return (
-    <footer className="bg-brand-black text-neutral-300 border-t border-neutral-800 pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0">
+    <footer className="capital-footer bg-brand-black text-neutral-300 border-t border-neutral-800 pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0">
       {/* Sección principal del Footer */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">

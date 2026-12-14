@@ -8,6 +8,7 @@ import FaqSection from "@/components/sections/FaqSection";
 import FinalCtaSection from "@/components/sections/FinalCtaSection";
 import LocalSection from "@/components/sections/LocalSection";
 import EditorialMotion from "@/components/ui/EditorialMotion";
+import CapitalStory from "@/components/sections/CapitalStory";
 
 export default function HomePage() {
   return (
@@ -18,6 +19,7 @@ export default function HomePage() {
 
       {/* SECCIÓN 2 — SOLUCIONES DE FINANCIAMIENTO */}
       <ServicesSection />
+      <CapitalStory />
 
       {/* SECCIÓN 3 — ¿CÓMO FUNCIONA? */}
       <HowItWorksSection />

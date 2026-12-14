@@ -40,7 +40,7 @@ export default function IllustratedProcess({ label, stages }: {
                 <ChevronDown size={19} aria-hidden="true" />
               </summary>
               <div className="process-stage-body" data-editorial-reveal>
-                <EditorialImage photo={stage.photo} decorative className="process-photo" sizes="(min-width: 1440px) 820px, (min-width: 900px) 62vw, 94vw" />
+                <EditorialImage photo={stage.photo} decorative className="process-photo" sizes="(min-width: 1440px) 868px, (min-width: 900px) 62vw, 92vw" quality={65} />
                 <div className="process-stage-copy">
                   <h3 className="process-stage-title">{stage.title}</h3>
                   <p>{stage.description}</p>

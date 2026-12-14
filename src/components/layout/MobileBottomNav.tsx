@@ -73,6 +73,7 @@ export default function MobileBottomNav() {
         {/* 1. INICIO */}
         <Link
           href="/#inicio"
+          prefetch={false}
           onClick={(e) => handleNavClick("inicio", e)}
           className={`relative flex flex-col items-center justify-center py-2 px-2 transition-colors group ${
             isInicioActive
@@ -102,6 +103,7 @@ export default function MobileBottomNav() {
         {/* 2. CRÉDITOS */}
         <Link
           href="/#soluciones"
+          prefetch={false}
           onClick={(e) => handleNavClick("soluciones", e)}
           className={`relative flex flex-col items-center justify-center py-2 px-2 transition-colors group ${
             isCreditosActive
@@ -131,6 +133,7 @@ export default function MobileBottomNav() {
         {/* 3. INVERTIR */}
         <Link
           href="/inversionistas"
+          prefetch={false}
           className={`relative flex flex-col items-center justify-center py-2 px-2 transition-colors group ${
             isInvertirActive
               ? "text-brand-black"

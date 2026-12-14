@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ServiceDetail, ServiceHero } from "@/components/ui/ServicePage";
+import ConsultationForm from "@/components/ui/ConsultationForm";
 import RelatedServices from "@/components/ui/RelatedServices";
 import { photos } from "@/data/photos";
 import { higherMortgageAmounts, mortgageAmountRange, mortgageCreditReportPolicy } from "@/data/mortgageTerms";
@@ -39,8 +40,9 @@ export default function PrestamosGarantiaHipotecariaPage() {
       <ServiceStructuredData name={title} description={description} url={url} />
       <ServiceHero
         title="Préstamos con garantía hipotecaria"
-        description="BREICORP CAPITAL gestiona y evalúa posibles operaciones de financiamiento respaldadas por un inmueble. La aprobación y las condiciones dependen de la evaluación de cada caso."
+        description="Tu propiedad te respalda. Nosotros conectamos las oportunidades. La aprobación y las condiciones dependen de la evaluación de cada caso."
         photo={photos.mortgageHome}
+        formHref="#consulta-financiamiento"
         contact={whatsappHref("Hola BREICORP CAPITAL, deseo consultar sobre financiamiento con garantía hipotecaria.")}
       />
       <div className="site-shell service-details">
@@ -91,6 +93,13 @@ export default function PrestamosGarantiaHipotecariaPage() {
           <p>Si la propuesta contempla tasación, notaría o inscripción registral, confirma cuánto cuesta cada concepto, quién lo paga y cuándo corresponde pagarlo. Revisa que las condiciones acordadas figuren en los documentos del préstamo.</p>
           <Link className="inline-flex min-h-11 items-center font-semibold underline" href="/guias/requisitos-prestamo-garantia-hipotecaria-peru-sunarp">Ver el proceso de revisión y formalización</Link>
         </ServiceDetail>
+        <section id="consulta-financiamiento" className="editorial-split financing-consultation" aria-labelledby="titulo-consulta-financiamiento">
+          <div className="section-intro section-intro-inline">
+            <h2 id="titulo-consulta-financiamiento">Solicita una evaluación</h2>
+            <p>Indica el monto que necesitas y qué propiedad usarías como respaldo. Revisa tu consulta antes de enviarla por WhatsApp.</p>
+          </div>
+          <ConsultationForm purpose="financing" />
+        </section>
         <section className="space-y-5" aria-labelledby="otros-servicios-hipotecarios">
           <h2 id="otros-servicios-hipotecarios">Explora otras opciones</h2>
           <RelatedServices links={["business","investment"]} />

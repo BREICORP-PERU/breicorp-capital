@@ -15,7 +15,7 @@ export default function FloatingWhatsApp() {
     <div className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] right-4 lg:bottom-6 lg:right-6 z-40 flex items-end gap-3 pointer-events-none">
       {/* Aviso informativo visible en escritorio. */}
       {showTooltip && (
-        <div className="hidden lg:flex items-center gap-2 p-3 bg-white text-neutral-800 text-xs rounded-xl shadow-lg border border-neutral-200 pointer-events-auto max-w-xs">
+        <div className="floating-whatsapp-hint hidden lg:flex items-center gap-2 p-3 bg-white text-neutral-800 text-xs rounded-xl shadow-lg border border-neutral-200 pointer-events-auto max-w-xs">
           <div>
             <div className="font-bold text-[#111111]">¿Deseas una evaluación?</div>
             <div className="text-neutral-500">Conversa directamente por WhatsApp</div>

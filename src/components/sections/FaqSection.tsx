@@ -37,6 +37,16 @@ export default function FaqSection() {
       answer:
         "Si una operación avanza, sus condiciones y garantías se documentan en los instrumentos contractuales y notariales que correspondan. La consulta inicial no garantiza su aprobación.",
     },
+    {
+      id: "costos-y-capital",
+      question: "¿Cómo se pagan los intereses y cuándo se devuelve el capital?",
+      answer: "La propuesta de cada operación establece la tasa, los gastos y el calendario. En una modalidad con pagos mensuales solo de intereses, esos pagos no reducen el capital. El principal se devuelve según las condiciones pactadas.",
+    },
+    {
+      id: "riesgo-inversion",
+      question: "¿Qué debo considerar antes de invertir?",
+      answer: "Revisa las condiciones de cada operación, la situación del inmueble y los riesgos de incumplimiento. La garantía hipotecaria no asegura la recuperación del capital ni el rendimiento.",
+    },
   ];
 
   const whatsappUrl = whatsappHref(siteConfig.contact.whatsappDefaultMessage);

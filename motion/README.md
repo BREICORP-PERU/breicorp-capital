@@ -1,6 +1,6 @@
 # Videos de BREICORP CAPITAL
 
-Los dos clips usan las fotos del sitio, el logotipo y la fuente Geist. Las composiciones se editan en esta carpeta y sus archivos MP4 se sirven desde `public/videos/`.
+Las composiciones históricas usan las fotos del sitio, el logotipo y la fuente Geist. Se conservan aquí para edición. La web publicada usa fotografías estáticas.
 
 | Clip | Composición | Salida |
 | --- | --- | --- |

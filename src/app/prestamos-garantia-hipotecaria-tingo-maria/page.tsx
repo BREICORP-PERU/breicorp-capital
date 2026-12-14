@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import EditorialImage from "@/components/ui/EditorialImage";
-import HeroVideo from "@/components/ui/HeroVideo";
 import IllustratedProcess from "@/components/ui/IllustratedProcess";
 import EditorialMotion from "@/components/ui/EditorialMotion";
 import { photos } from "@/data/photos";
@@ -236,8 +235,8 @@ export default function TingoMariaPage() {
       <TingoMariaStructuredData />
       <nav className="breadcrumb" aria-label="Ruta de navegación">
         <div className="site-shell">
-          <Link href="/">Inicio</Link><span aria-hidden="true"> / </span>
-          <Link href="/prestamos-garantia-hipotecaria">Garantía hipotecaria</Link><span aria-hidden="true"> / </span>Tingo María
+          <Link href="/" prefetch={false}>Inicio</Link><span aria-hidden="true"> / </span>
+          <Link href="/prestamos-garantia-hipotecaria" prefetch={false}>Garantía hipotecaria</Link><span aria-hidden="true"> / </span>Tingo María
         </div>
       </nav>
 
@@ -248,23 +247,22 @@ export default function TingoMariaPage() {
             <p>Financiamiento privado para empresarios y comerciantes de Leoncio Prado. Evaluamos tu solicitud con el respaldo de un inmueble inscrito en SUNARP.</p>
             <div className="action-row">
               <Button href={whatsappUrl} isExternal size="lg">Solicitar evaluación gratuita</Button>
-              <Button href="/prestamos-garantia-hipotecaria" variant="outline" size="lg" icon={<ArrowUpRight className="size-4" />}>
+              <Button href="/prestamos-garantia-hipotecaria" prefetch={false} variant="outline" size="lg" icon={<ArrowUpRight className="size-4" />}>
                 Ver requisitos
               </Button>
             </div>
           </div>
         </div>
-        <HeroVideo src="/videos/tingo-maria.mp4" title="Vista panorámica de Tingo María">
-          <EditorialImage
-            photo={photos.tingoMaria}
-            className="tingo-hero-photo"
-            sizes="(min-width: 1440px) 1280px, 94vw"
-            preload
-          />
-        </HeroVideo>
+        <EditorialImage
+          photo={photos.tingoMaria}
+          className="tingo-hero-photo"
+          sizes="(min-width: 1440px) 1280px, 92vw"
+          preload
+          quality={65}
+        />
         <div className="tingo-hero-meta">
           <p><MapPin className="size-4 shrink-0" aria-hidden="true" /> {siteConfig.address}</p>
-          <Link className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4" href={mortgageTermsHref}>
+          <Link className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4" href={mortgageTermsHref} prefetch={false}>
             {mortgageAmountRange} · Ver costos
           </Link>
         </div>
@@ -272,7 +270,7 @@ export default function TingoMariaPage() {
 
       <section className="editorial-section tone-sand" aria-labelledby="coverage-heading">
         <div className="site-shell editorial-split">
-          <EditorialImage photo={photos.house} decorative />
+          <EditorialImage photo={photos.house} decorative sizes="(min-width: 1440px) 604px, (min-width: 768px) 43vw, 92vw" quality={65} />
           <div>
             <SectionHeading
               id="coverage-heading"
@@ -299,7 +297,7 @@ export default function TingoMariaPage() {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
               <article key={service.title} className="solution-card">
-                <EditorialImage photo={service.photo} decorative sizes="(min-width: 1024px) 28vw, 100vw" />
+                <EditorialImage photo={service.photo} decorative sizes="(min-width: 1440px) 411px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw" quality={65} />
                 <div className="solution-title"><h3>{service.title}</h3></div>
                 <div className="solution-copy">
                   <p>{service.description}</p>
@@ -336,7 +334,7 @@ export default function TingoMariaPage() {
         <div className="site-shell editorial-split items-start">
           <div>
             <SectionHeading id="faq-heading" title="Preguntas sobre la atención en Tingo María" align="left" />
-            <EditorialImage photo={photos.tingoMariaTeam} className="mt-5 aspect-[3/2]" />
+            <EditorialImage photo={photos.tingoMariaTeam} className="mt-5 aspect-[3/2]" sizes="(min-width: 1440px) 604px, (min-width: 768px) 43vw, 92vw" quality={65} />
           </div>
           <Accordion items={faqItems} defaultOpenId="oficina" />
         </div>
@@ -354,7 +352,7 @@ export default function TingoMariaPage() {
             <p className="contact-note">{siteConfig.address} · {siteConfig.contact.schedule}</p>
             <a className="inline-flex min-h-11 items-center font-semibold underline" href={whatsappUrl} target="_blank" rel="noopener noreferrer">{siteConfig.contact.whatsappDisplay}</a>
           </div>
-          <EditorialImage photo={photos.business} className="feature-photo" decorative />
+          <EditorialImage photo={photos.business} className="feature-photo" decorative sizes="(min-width: 1440px) 604px, (min-width: 768px) 43vw, 92vw" quality={65} />
         </div>
       </section>
     </>
