@@ -14,7 +14,7 @@ export default function LocalSection() {
             <p>Consulta qué opciones de financiamiento con respaldo inmobiliario evaluamos en Leoncio Prado.</p>
           </div>
           <Button href="/prestamos-garantia-hipotecaria-tingo-maria#inicio-tingo-maria" variant="outline" icon={<ArrowUpRight size={18} />}>
-            Ver atención en Tingo María
+            Ver préstamos en Tingo María
           </Button>
         </div>
         <figure className="local-panorama" data-editorial-reveal>

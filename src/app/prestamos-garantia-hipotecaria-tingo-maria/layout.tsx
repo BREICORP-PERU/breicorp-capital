@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { siteConfig } from "@/config/siteConfig";
 
+const title = "Préstamos en Tingo María | BREICORP CAPITAL";
+const description =
+  "Solicita una evaluación para un préstamo con garantía hipotecaria en Tingo María. Atención en Av. Tito Jaime 642, Leoncio Prado.";
+
 export const metadata: Metadata = {
-  title:
-    "Préstamos con Garantía Hipotecaria en Tingo María | BREICORP CAPITAL",
-  description:
-    "Accede a financiamiento con garantía hipotecaria en Tingo María y Leoncio Prado. Oficina en Av. Tito Jaime 642. Evaluación gratuita con inscripción en SUNARP. +51 948 261 382.",
+  title: { absolute: title },
+  description,
   keywords: [
     "préstamos garantía hipotecaria Tingo María",
     "crédito hipotecario Tingo María",
@@ -22,10 +24,8 @@ export const metadata: Metadata = {
     canonical: `${siteConfig.domain}/prestamos-garantia-hipotecaria-tingo-maria`,
   },
   openGraph: {
-    title:
-      "Préstamos con Garantía Hipotecaria en Tingo María | BREICORP CAPITAL",
-    description:
-      "Financiamiento privado para empresarios de Tingo María, Rupa-Rupa y Leoncio Prado. Oficina en Av. Tito Jaime 642. Evaluación gratuita.",
+    title,
+    description,
     url: `${siteConfig.domain}/prestamos-garantia-hipotecaria-tingo-maria`,
     siteName: siteConfig.name,
     locale: "es_PE",
@@ -41,10 +41,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title:
-      "Préstamos con Garantía Hipotecaria en Tingo María | BREICORP CAPITAL",
-    description:
-      "Financiamiento privado para empresarios de Tingo María y Leoncio Prado. Evaluación gratuita.",
+    title,
+    description,
     images: [siteConfig.ogImage],
   },
   robots: {

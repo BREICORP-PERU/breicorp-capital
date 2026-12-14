@@ -244,7 +244,7 @@ export default function TingoMariaPage() {
         <div className="tingo-hero-copy">
           <h1 className="page-headline">Préstamos con garantía hipotecaria en Tingo María</h1>
           <div className="section-intro section-intro-inline">
-            <p>Financiamiento privado para empresarios y comerciantes de Leoncio Prado. Evaluamos tu solicitud con el respaldo de un inmueble inscrito en SUNARP.</p>
+            <p>Evaluamos tu solicitud de préstamo con un inmueble inscrito en SUNARP como respaldo. Ofrecemos financiamiento privado para empresarios y comerciantes de Leoncio Prado.</p>
             <div className="action-row">
               <Button href={whatsappUrl} isExternal size="lg">Solicitar evaluación gratuita</Button>
               <Button href="/prestamos-garantia-hipotecaria" prefetch={false} variant="outline" size="lg" icon={<ArrowUpRight className="size-4" />}>
