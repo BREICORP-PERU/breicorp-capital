@@ -1,6 +1,8 @@
 import EditorialImage from "@/components/ui/EditorialImage";
 import { photos } from "@/data/photos";
 import CapitalMotion from "@/components/ui/CapitalMotion";
+import Flashlight from "@/components/ui/Flashlight";
+import MotionSettings from "@/components/ui/MotionSettings";
 
 const scenes = [
   { title: "Patrimonio", description: "Todo comienza con el valor de tu propiedad.", photo: photos.property },
@@ -12,8 +14,9 @@ export default function CapitalStory() {
   return (
     <section className="capital-story" aria-labelledby="potencial-patrimonial">
       <div className="site-shell capital-story-grid">
-        <div className="capital-story-intro">
+        <div className="capital-story-intro" data-photo-trail>
           <h2 id="potencial-patrimonial">Tu propiedad tiene más potencial del que imaginas.</h2>
+          <div className="story-motion-controls"><Flashlight /><MotionSettings /></div>
           <CapitalMotion />
         </div>
         <ol className="capital-scenes">

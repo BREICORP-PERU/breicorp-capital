@@ -18,6 +18,10 @@ export default function IllustratedProcess({ label, stages }: {
   return (
     <div className="illustrated-process">
       <nav aria-label={label} className="process-nav" data-process-nav>
+        <div className="pour-progress" aria-hidden="true">
+          <div className="pour-vessel"><div className="pour-water"><span /></div></div>
+          <span>Avance del recorrido</span>
+        </div>
         <ol>
           {stages.map((stage, index) => (
             <li key={stage.id}>

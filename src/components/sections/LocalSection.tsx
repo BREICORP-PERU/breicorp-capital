@@ -3,6 +3,7 @@ import Button from "@/components/ui/Button";
 import EditorialImage from "@/components/ui/EditorialImage";
 import { photos } from "@/data/photos";
 import { siteConfig } from "@/config/siteConfig";
+import SilkPreview from "@/components/ui/SilkPreview";
 
 export default function LocalSection() {
   return (
@@ -18,7 +19,7 @@ export default function LocalSection() {
           </Button>
         </div>
         <figure className="local-panorama" data-editorial-reveal>
-          <EditorialImage photo={photos.tingoMaria} className="local-photo" sizes="(min-width: 1440px) 1280px, 94vw" />
+          <SilkPreview><EditorialImage photo={photos.tingoMaria} className="local-photo" sizes="(min-width: 1440px) 1280px, 94vw" /></SilkPreview>
           <figcaption><MapPin size={17} aria-hidden="true" /> {siteConfig.address}</figcaption>
         </figure>
       </div>

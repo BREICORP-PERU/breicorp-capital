@@ -1,4 +1,5 @@
 import React from "react";
+import MotionSettings from "@/components/ui/MotionSettings";
 import Link from "next/link";
 import {
   MapPin,
@@ -255,6 +256,7 @@ export default function Footer() {
             </Link>
             <Link href="/politica-de-cookies" className="hover:text-white transition-colors">Política de cookies</Link>
             <CookieSettingsButton className="min-h-11 text-neutral-400 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" />
+            <MotionSettings />
             <Link href="/politica-de-pagos-y-reembolsos" className="hover:text-white transition-colors">Pagos y reembolsos</Link>
             <a href={siteConfig.complaintsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Libro de reclamaciones</a>
           </div>

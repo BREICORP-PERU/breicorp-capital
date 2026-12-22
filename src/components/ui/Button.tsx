@@ -84,7 +84,7 @@ export default function Button({
       );
     }
     return (
-      <Link href={href} prefetch={prefetch} className={combinedClasses}>
+      <Link href={href} prefetch={prefetch} className={combinedClasses} transitionTypes={href.startsWith("#") || href.startsWith("/#") ? undefined : ["glass"]}>
         {content}
       </Link>
     );

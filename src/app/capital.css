@@ -116,7 +116,7 @@ body.bg-brand-paper { background: var(--background); }
 .investment-form-section { background: var(--capital-graphite); color: var(--capital-paper); }
 .investment-form-section .section-intro > p { color: #ddd4c7; }
 .investment-form-section form { color: var(--foreground); }
-.reading-layout h1, main > article > h1 { border-top: 1px solid var(--capital-gold); padding-top: clamp(.85rem, 2vw, 1.5rem); }
+.reading-layout h1, .page-transition-panel > article > h1 { border-top: 1px solid var(--capital-gold); padding-top: clamp(.85rem, 2vw, 1.5rem); }
 .breadcrumb { background: var(--paper-warm); }
 .capital-accordion { border-block: 1px solid var(--line); }
 .capital-accordion > div + div { border-top: 1px solid var(--line); }
@@ -125,8 +125,8 @@ body.bg-brand-paper { background: var(--background); }
 .capital-close { background: var(--capital-night); }
 .capital-close .feature-photo { aspect-ratio: 5 / 4; }
 .capital-footer { background-color: var(--capital-night); border-top-color: #c6a15855; }
-main > article > h1 { max-width: 24ch; }
-main > article > section + section { border-top: 1px solid var(--line); padding-top: 1.25rem; }
+.page-transition-panel > article > h1 { max-width: 24ch; }
+.page-transition-panel > article > section + section { border-top: 1px solid var(--line); padding-top: 1.25rem; }
 .consultation-form { display: grid; gap: 1rem; padding: clamp(1rem, 3vw, 2rem); min-width: 0; border-top: 2px solid var(--capital-gold); background: white; color: var(--foreground); }
 .consultation-form h3 { font: 400 clamp(1.5rem, 3vw, 2.2rem)/1.12 var(--capital-display); margin-bottom: .35rem; }
 .consultation-form p, .consultation-consent { font-size: .875rem; color: var(--ink-muted); }

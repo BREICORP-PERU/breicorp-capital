@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ServiceDetail, ServiceHero } from "@/components/ui/ServicePage";
 import RelatedServices from "@/components/ui/RelatedServices";
 import { photos } from "@/data/photos";
-import { mortgageTermsHref } from "@/data/mortgageTerms";
+import { mortgageCostsSummary, mortgageTermsHref } from "@/data/mortgageTerms";
 import ServiceStructuredData from "@/components/seo/ServiceStructuredData";
 import { siteConfig, whatsappHref } from "@/config/siteConfig";
 
@@ -54,6 +54,7 @@ export default function FinanciamientoEmpresarialPage() {
         </ServiceDetail>
         <ServiceDetail id="capital-de-trabajo-y-mercaderia" title="¿Puedo usar el financiamiento para comprar mercadería, equipos o cubrir capital de trabajo?" photo={photos.conversation}>
           <p>Puedes solicitar una evaluación para comprar mercadería o equipos, o para cubrir capital de trabajo, con el respaldo de un inmueble inscrito en SUNARP.</p>
+          <p><strong>Condiciones del préstamo con garantía hipotecaria.</strong> {mortgageCostsSummary}</p>
           <p>Al consultar, indica cuánto necesitas y qué gastos de tu negocio quieres cubrir. El equipo evalúa la capacidad de pago y la viabilidad de la garantía antes de presentarte condiciones.</p>
           <div className="flex flex-wrap gap-x-5">
             <Link className="inline-flex min-h-11 items-center font-semibold underline" href="/prestamos-garantia-hipotecaria#requisitos-hipotecarios">Ver qué se evalúa del inmueble</Link>

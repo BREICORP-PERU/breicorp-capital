@@ -56,6 +56,7 @@ export default function Header() {
               key={item.href}
               href={item.href}
               prefetch={false}
+              transitionTypes={item.href.includes("#") ? undefined : ["glass"]}
               aria-current={current(item.href)}
               onClick={() => setHash(new URL(item.href, window.location.href).hash)}
             >
@@ -93,6 +94,7 @@ export default function Header() {
               key={item.href}
               href={item.href}
               prefetch={false}
+              transitionTypes={item.href.includes("#") ? undefined : ["glass"]}
               onClick={() => {
                 setHash(new URL(item.href, window.location.href).hash);
                 setMobileMenuOpen(false);

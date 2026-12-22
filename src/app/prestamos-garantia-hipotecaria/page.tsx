@@ -4,7 +4,7 @@ import { ServiceDetail, ServiceHero } from "@/components/ui/ServicePage";
 import ConsultationForm from "@/components/ui/ConsultationForm";
 import RelatedServices from "@/components/ui/RelatedServices";
 import { photos } from "@/data/photos";
-import { higherMortgageAmounts, mortgageAmountRange, mortgageCreditReportPolicy } from "@/data/mortgageTerms";
+import { higherMortgageAmounts, mortgageAmountRange, mortgageCreditReportPolicy, mortgageInterestRates, mortgagePlacementCommission } from "@/data/mortgageTerms";
 import ServiceStructuredData from "@/components/seo/ServiceStructuredData";
 import { siteConfig, whatsappHref } from "@/config/siteConfig";
 
@@ -63,13 +63,16 @@ export default function PrestamosGarantiaHipotecariaPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--line)] border-b border-[var(--line)]">
-              <tr><td className="px-3 py-3">Desde S/ 20.000 y por debajo de S/ 30.000</td><td className="px-3 py-3 font-semibold">6 %</td></tr>
-              <tr><td className="px-3 py-3">Desde S/ 30.000 hasta S/ 50.000, ambos incluidos</td><td className="px-3 py-3 font-semibold">5 %</td></tr>
-              <tr><td className="px-3 py-3">Más de S/ 50.000 hasta S/ 1.000.000</td><td className="px-3 py-3 font-semibold">4 %</td></tr>
+              {mortgageInterestRates.map(({ amountRange, monthlyRate }) => (
+                <tr key={amountRange}>
+                  <td className="px-3 py-3">{amountRange}</td>
+                  <td className="px-3 py-3 font-semibold">{monthlyRate}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
-          <p><strong>Comisión por colocación:</strong> 5 % del monto del crédito, en un solo pago.</p>
-          <p>La propuesta escrita identifica al prestamista e indica quién cobra la comisión, cuándo y cómo se paga, el costo total y los demás gastos aplicables. Para montos superiores a S/ 1.000.000, la tasa se indica en la propuesta individual.</p>
+          <p><strong>Comisión por colocación:</strong> {mortgagePlacementCommission}.</p>
+          <p>La propuesta escrita identifica al prestamista y detalla las condiciones del préstamo, quién cobra la comisión, cuándo y cómo se paga, el costo total y los demás gastos.</p>
           <a className="inline-flex min-h-11 items-center font-semibold underline" href="#gastos-antes-de-firmar">Ver qué gastos revisar antes de firmar</a>
         </section>
         <section className="space-y-4" aria-labelledby="propiedad-del-inmueble">

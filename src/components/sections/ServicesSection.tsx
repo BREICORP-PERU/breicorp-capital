@@ -36,7 +36,7 @@ export default function ServicesSection() {
         <div className="capital-paths">
           {services.map((service) => (
             <article className="capital-path" key={service.href}>
-              <Link className="capital-path-photo" href={service.href} aria-label={service.action}>
+              <Link className="capital-path-photo" href={service.href} aria-label={service.action} transitionTypes={["glass"]} data-pond>
                 <EditorialImage photo={service.photo} decorative sizes="(min-width: 1440px) 685px, (min-width: 768px) 50vw, 92vw" quality={65} />
               </Link>
               <div className="capital-path-copy">
@@ -49,7 +49,7 @@ export default function ServicesSection() {
             </article>
           ))}
         </div>
-        <Link className="capital-business-link" href="/financiamiento-empresarial">
+        <Link className="capital-business-link" href="/financiamiento-empresarial" transitionTypes={["glass"]}>
           <EditorialImage photo={photos.business} decorative sizes="(min-width: 1200px) 144px, (min-width: 534px) 12vw, 64px" quality={65} />
           <span><strong>Financiamiento empresarial</strong><span>Capital de trabajo, mercadería y equipos.</span></span>
           <ArrowUpRight size={22} aria-hidden="true" />

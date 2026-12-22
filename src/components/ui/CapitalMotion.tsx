@@ -1,13 +1,38 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useMotionEnabled } from "./MotionSettings";
+
+const desktopQuery = "(min-width: 1024px)";
+function subscribeDesktop(callback: () => void) {
+  const query = window.matchMedia(desktopQuery);
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
+}
 
 export default function CapitalMotion() {
   const marker = useRef<HTMLSpanElement>(null);
+  const enabled = useMotionEnabled();
+  const desktop = useSyncExternalStore(subscribeDesktop, () => window.matchMedia(desktopQuery).matches, () => false);
 
   useEffect(() => {
     const story = marker.current?.closest(".capital-story");
-    if (!story || !("IntersectionObserver" in window)) return;
+    if (!enabled || !story || !("IntersectionObserver" in window)) return;
+    if (!desktop) {
+      const frames = story.querySelectorAll(".capital-scene-window");
+      const enter = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (!isIntersecting) return;
+          target.setAttribute("data-book-entered", "");
+          enter.unobserve(target);
+        });
+      }, { threshold: .25 });
+      frames.forEach((frame) => enter.observe(frame));
+      return () => {
+        enter.disconnect();
+        frames.forEach((frame) => frame.removeAttribute("data-book-entered"));
+      };
+    }
 
     let disposed = false;
     let media: ReturnType<typeof import("gsap").gsap.matchMedia> | undefined;
@@ -28,11 +53,11 @@ export default function CapitalMotion() {
             if (!frame) return;
             const trigger = { trigger: frame, start: "top bottom", end: "+=600", scrub: true };
             gsap.fromTo(scene.querySelector(".capital-scene-depth"),
-              { scale: 0.7, opacity: 0 },
-              { scale: 1.2, opacity: 1, ease: "power2.out", scrollTrigger: trigger });
+              { rotationY: -66, scale: 1.15, opacity: 0.35, transformOrigin: "left center" },
+              { rotationY: 0, scale: 1.2, opacity: 1, ease: "power2.out", scrollTrigger: { ...trigger, end: "top 28%" } });
             gsap.fromTo(scene.querySelector(".capital-scene-parallax"),
-              { y: -60 },
-              { y: 60, ease: "none", scrollTrigger: { ...trigger } });
+              { y: -32 },
+              { y: 32, ease: "none", scrollTrigger: { ...trigger } });
           });
         });
       } catch (error) {
@@ -47,7 +72,7 @@ export default function CapitalMotion() {
       observer.disconnect();
       media?.revert();
     };
-  }, []);
+  }, [desktop, enabled]);
 
   return <span hidden ref={marker} />;
 }

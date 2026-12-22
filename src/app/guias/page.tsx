@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import EditorialImage from "@/components/ui/EditorialImage";
 import { photos } from "@/data/photos";
-import GuideCard from "@/components/ui/GuideCard";
+import GuideLibrary from "@/components/ui/GuideLibrary";
 import Button from "@/components/ui/Button";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { guides } from "@/data/guides";
@@ -82,9 +82,7 @@ export default function GuiasIndexPage() {
       <section id="guias-destacadas" className="editorial-section tone-sand">
         <div className="site-shell">
           <div className="section-intro"><h2>Guías destacadas</h2></div>
-          <div className="guide-library">
-            {guides.map((guide) => <GuideCard key={guide.slug} guide={guide} />)}
-          </div>
+          <GuideLibrary guides={guides.map(({ slug, photo, category, readTime, title, summary }) => ({ slug, photo, category, readTime, title, summary }))} />
         </div>
       </section>
 

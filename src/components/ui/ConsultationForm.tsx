@@ -1,10 +1,11 @@
 "use client";
 
-import { useId, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import Link from "next/link";
 import Button from "./Button";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { investorWhatsAppMessage, siteConfig, whatsappHref } from "@/config/siteConfig";
+import HoldToReset from "./HoldToReset";
 
 const propertyTypes = ["Casa", "Departamento", "Local comercial", "Terreno", "Otro"];
 const subscribe = () => () => {};
@@ -15,6 +16,10 @@ export default function ConsultationForm({ purpose }: { purpose: "investment" | 
   const interactive = useSyncExternalStore(subscribe, () => true, () => false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [preparedUrl, setPreparedUrl] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
+  const [preparing, setPreparing] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
   const fields = [
     { name: "fullName", label: "Nombres y apellidos", autoComplete: "name", maxLength: 120 },
     { name: "phone", label: "Celular / WhatsApp", type: "tel", autoComplete: "tel", maxLength: 16 },
@@ -64,6 +69,9 @@ export default function ConsultationForm({ purpose }: { purpose: "investment" | 
     const url = whatsappHref(message);
     setPreparedUrl(url);
     window.open(url, "_blank", "noopener,noreferrer");
+    if (timer.current) clearTimeout(timer.current);
+    setPreparing(true);
+    timer.current = setTimeout(() => setPreparing(false), 650);
   }
 
   function describedBy(name: string) {
@@ -75,7 +83,7 @@ export default function ConsultationForm({ purpose }: { purpose: "investment" | 
   }
 
   return (
-    <form className="consultation-form" onSubmit={submit} noValidate onChange={(event) => {
+    <form ref={formRef} className="consultation-form" onSubmit={submit} noValidate onChange={(event) => {
       const field: EventTarget = event.target;
       if (!(field instanceof HTMLInputElement || field instanceof HTMLSelectElement)) return;
       const { name } = field;
@@ -112,7 +120,14 @@ export default function ConsultationForm({ purpose }: { purpose: "investment" | 
         {fieldError("consent")}
       </div>
       <p>Al continuar, WhatsApp puede recibir el texto del enlace antes de que pulses Enviar. Podrás revisar el mensaje antes de enviarlo.</p>
-      <Button type="submit" disabled={!interactive} size="lg" fullWidth icon={<WhatsAppIcon className="size-5" />} iconPosition="left">Abrir consulta en WhatsApp</Button>
+      <Button type="submit" disabled={!interactive} size="lg" fullWidth className={preparing ? "consultation-prepared" : ""} icon={<WhatsAppIcon className="size-5" />} iconPosition="left">{preparing ? "Consulta preparada" : "Abrir consulta en WhatsApp"}</Button>
+      <HoldToReset onReset={() => {
+        formRef.current?.reset();
+        setErrors({});
+        setPreparedUrl("");
+        setPreparing(false);
+        if (timer.current) clearTimeout(timer.current);
+      }} />
       <noscript><p><a href={whatsappHref()}>Consultar directamente por WhatsApp</a></p></noscript>
       <div role="status">
         {preparedUrl && <p>La consulta está preparada. Si WhatsApp no se abrió, <a href={preparedUrl} target="_blank" rel="noopener noreferrer">abre tu mensaje aquí</a>.</p>}

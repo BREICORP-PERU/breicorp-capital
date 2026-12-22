@@ -5,10 +5,12 @@ import Footer from "@/components/layout/Footer";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
 import MobileBottomNav from "@/components/layout/MobileBottomNav";
 import CookieConsent from "@/components/analytics/CookieConsent";
+import ExperienceMotion from "@/components/ui/ExperienceMotion";
 import { siteConfig } from "@/config/siteConfig";
 import "./globals.css";
 import "./editorial.css";
 import "./capital.css";
+import "./experience.css";
 
 const geistSans = localFont({
   src: "./fonts/geist-latin.woff2",
@@ -154,6 +156,7 @@ export default function RootLayout({
         {/* Encabezado fijo superior para escritorio y móvil */}
         <a href="#contenido" className="skip-content">Ir al contenido</a>
         <Header />
+        <ExperienceMotion />
 
         {/* Contenido principal con espacio inferior reservado para la barra móvil */}
         <main id="contenido" className="flex-1" tabIndex={-1}>

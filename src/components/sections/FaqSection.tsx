@@ -3,7 +3,7 @@ import Button from "@/components/ui/Button";
 import EditorialImage from "@/components/ui/EditorialImage";
 import FAQStructuredData from "@/components/seo/FAQStructuredData";
 import { photos } from "@/data/photos";
-import { higherMortgageAmounts, mortgageAmountRange, mortgageCreditReportPolicy } from "@/data/mortgageTerms";
+import { higherMortgageAmounts, mortgageAmountRange, mortgageCostsSummary, mortgageCreditReportPolicy } from "@/data/mortgageTerms";
 import { siteConfig, whatsappHref } from "@/config/siteConfig";
 
 export default function FaqSection() {
@@ -13,6 +13,11 @@ export default function FaqSection() {
       question: "¿Qué monto puedo solicitar?",
       answer:
         `${mortgageAmountRange}, sujeto a evaluación. ${higherMortgageAmounts} El monto aprobado depende de la capacidad de pago y la valoración del inmueble.`,
+    },
+    {
+      id: "tasas-y-comision",
+      question: "¿Cuáles son las tasas de interés y la comisión del préstamo con garantía hipotecaria?",
+      answer: mortgageCostsSummary,
     },
     {
       id: "faq-2",

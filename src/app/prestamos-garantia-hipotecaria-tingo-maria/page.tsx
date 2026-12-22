@@ -3,8 +3,9 @@ import { ArrowUpRight, MapPin } from "lucide-react";
 import EditorialImage from "@/components/ui/EditorialImage";
 import IllustratedProcess from "@/components/ui/IllustratedProcess";
 import EditorialMotion from "@/components/ui/EditorialMotion";
+import SilkPreview from "@/components/ui/SilkPreview";
 import { photos } from "@/data/photos";
-import { mortgageAmountRange, mortgageCreditReportPolicy, mortgageTermsHref } from "@/data/mortgageTerms";
+import { mortgageAmountRange, mortgageCostsSummary, mortgageCreditReportPolicy, mortgageTermsHref } from "@/data/mortgageTerms";
 import Button from "@/components/ui/Button";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Accordion, { AccordionItemData } from "@/components/ui/Accordion";
@@ -135,6 +136,11 @@ const faqItems: AccordionItemData[] = [
       "Sí. Atendemos operaciones en toda la provincia de Leoncio Prado: Tingo María, Rupa-Rupa, Castillo Grande, Naranjillo, Aucayacu, José Crespo y Castillo, Las Palmas y Mariano Dámaso Beraún. Para inmuebles en zonas cercanas a Huánuco capital, también podemos evaluar el caso.",
   },
   {
+    id: "tasas-y-comision",
+    question: "¿Qué tasa de interés y comisión tiene un préstamo con garantía hipotecaria en Tingo María?",
+    answer: mortgageCostsSummary,
+  },
+  {
     id: "infocorp",
     question:
       "Estoy reportado en Infocorp o en la SBS. ¿Puedo solicitar financiamiento?",
@@ -182,7 +188,7 @@ const services = [
     photo: photos.conversation,
     title: "Consolidación de Deudas",
     description:
-      "Unifica tus deudas en un solo financiamiento con tasas y condiciones personalizadas. Usa tu inmueble inscrito en SUNARP Tingo María como respaldo para reorganizar tu situación financiera.",
+      "Unifica tus deudas en un solo financiamiento con condiciones definidas tras evaluar tu caso. Usa tu inmueble inscrito en SUNARP Tingo María como respaldo para reorganizar tu situación financiera.",
   },
   {
     photo: photos.city,
@@ -253,13 +259,13 @@ export default function TingoMariaPage() {
             </div>
           </div>
         </div>
-        <EditorialImage
+        <SilkPreview><EditorialImage
           photo={photos.tingoMaria}
           className="tingo-hero-photo"
           sizes="(min-width: 1440px) 1280px, 92vw"
           preload
           quality={65}
-        />
+        /></SilkPreview>
         <div className="tingo-hero-meta">
           <p><MapPin className="size-4 shrink-0" aria-hidden="true" /> {siteConfig.address}</p>
           <Link className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4" href={mortgageTermsHref} prefetch={false}>
