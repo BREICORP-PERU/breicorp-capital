@@ -248,8 +248,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-editorial-entered] .local-photo img { animation: editorial-focus 750ms cubic-bezier(.22, 1, .36, 1) both; }
-  [data-editorial-entered] figcaption,
   [data-editorial-entered] .process-stage-copy { animation: editorial-rise 400ms cubic-bezier(.22, 1, .36, 1) both; }
   [data-editorial-entered] .process-photo img { animation: editorial-focus 550ms cubic-bezier(.22, 1, .36, 1) both; }
 
