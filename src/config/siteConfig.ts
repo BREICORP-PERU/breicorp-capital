@@ -5,6 +5,10 @@
  */
 
 const legalEntity = "BREICORP CAPITAL E.I.R.L.";
+const officeHours = {
+  weekdays: "8:30 a.m. – 6:30 p.m.",
+  saturday: "9:00 a.m. – 1:00 p.m.",
+};
 
 export const siteConfig = {
   name: "BREICORP CAPITAL",
@@ -12,6 +16,11 @@ export const siteConfig = {
   ruc: "20616643623",
   address: "Av. Tito Jaime 642, Tingo María, Huánuco, Perú",
   postalCode: "10131",
+  officeMap: {
+    url: "https://maps.app.goo.gl/zySCzaKuabXhkKfE8",
+    embedUrl:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3937.4134412019735!2d-76.00023999999999!3d-9.2965849!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91a6419defc0774f%3A0x395ce970d8127a92!2sBREICORP%20E.I.R.L.!5e0!3m2!1ses-419!2spe!4v1798389706541!5m2!1ses-419!2spe",
+  },
   geo: {
     latitude: -9.2953,
     longitude: -75.9972,
@@ -57,7 +66,8 @@ export const siteConfig = {
     email: "administracion@breicorp.com.pe",
 
     // Horarios de atención referenciales
-    schedule: "Lunes a Viernes: 8:30 a.m. – 6:30 p.m. | Sábados: 9:00 a.m. – 1:00 p.m.",
+    officeHours,
+    schedule: `Lunes a Viernes: ${officeHours.weekdays} | Sábados: ${officeHours.saturday}`,
   },
 
   // Enlaces de navegación comercial

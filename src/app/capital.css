@@ -122,8 +122,64 @@ body.bg-brand-paper { background: var(--background); }
 .capital-accordion > div + div { border-top: 1px solid var(--line); }
 .capital-accordion button[aria-expanded="true"] { background: var(--paper-warm); }
 .capital-answer { padding-top: .85rem; }
-.capital-close { background: var(--capital-night); }
-.capital-close .feature-photo { aspect-ratio: 5 / 4; }
+.office-location {
+  padding-block: clamp(3rem, 6vw, 6rem);
+  background: var(--capital-night);
+  color: var(--capital-paper);
+}
+.office-location-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.75rem, 5vw, 5rem);
+}
+.office-location-copy h2 { max-inline-size: 16ch; }
+.office-location-details {
+  max-inline-size: 32rem;
+  margin-block: clamp(1.5rem, 3vw, 2rem);
+  border-block: 1px solid color-mix(in srgb, var(--capital-gold-light) 25%, transparent);
+}
+.office-location-details > div { padding-block: .85rem; }
+.office-location-details > div + div {
+  border-block-start: 1px solid color-mix(in srgb, var(--capital-gold-light) 16%, transparent);
+}
+.office-location-details dt {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  font-weight: 650;
+}
+.office-location-details svg { flex: none; color: var(--capital-gold-light); }
+.office-location-details dd {
+  margin: .25rem 0 0 1.875rem;
+  color: color-mix(in srgb, var(--capital-paper) 82%, var(--capital-night));
+  line-height: 1.55;
+}
+.office-location-details address { font-style: normal; }
+.office-location-hours {
+  max-inline-size: 19.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.office-location-hours li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 .75rem;
+}
+.office-location-hours li + li { margin-block-start: .25rem; }
+.office-location-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.office-location-map {
+  display: block;
+  width: 100%;
+  height: clamp(19rem, 35vw, 25rem);
+  border: 1px solid color-mix(in srgb, var(--capital-gold-light) 25%, transparent);
+  border-radius: .4rem;
+  background: var(--capital-graphite);
+}
+.office-location :is(a, iframe):focus-visible { outline: 2px solid var(--capital-gold-light); outline-offset: 4px; }
+@media (min-width: 768px) {
+  .office-location-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+}
 .capital-footer { background-color: var(--capital-night); border-top-color: #c6a15855; }
 .page-transition-panel > article > h1 { max-width: 24ch; }
 .page-transition-panel > article > section + section { border-top: 1px solid var(--line); padding-top: 1.25rem; }

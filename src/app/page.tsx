@@ -5,7 +5,7 @@ import HowItWorksSection from "@/components/sections/HowItWorksSection";
 import WhyChooseUsSection from "@/components/sections/WhyChooseUsSection";
 import AboutUsSection from "@/components/sections/AboutUsSection";
 import FaqSection from "@/components/sections/FaqSection";
-import FinalCtaSection from "@/components/sections/FinalCtaSection";
+import OfficeLocationSection from "@/components/sections/FinalCtaSection";
 import LocalSection from "@/components/sections/LocalSection";
 import EditorialMotion from "@/components/ui/EditorialMotion";
 import CapitalStory from "@/components/sections/CapitalStory";
@@ -35,8 +35,7 @@ export default function HomePage() {
       {/* PREGUNTAS FRECUENTES (COMPACTAS) */}
       <FaqSection />
 
-      {/* SECCIÓN 5 — CTA FINAL */}
-      <FinalCtaSection />
+      <OfficeLocationSection />
     </>
   );
 }
