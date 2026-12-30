@@ -2,7 +2,7 @@
 
 import { useId, useMemo, useState, type ChangeEvent } from "react";
 import Link from "next/link";
-import { AlertCircle, ArrowUpRight, Info } from "lucide-react";
+import { AlertCircle, ArrowDown, ArrowUpRight, Info } from "lucide-react";
 import Button from "@/components/ui/Button";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { borrowerSimulationWhatsAppMessage, whatsappHref } from "@/config/siteConfig";
@@ -18,7 +18,13 @@ import {
   type MortgageTermMonths,
 } from "@/data/mortgageTerms";
 
-const PRESET_AMOUNTS = [50_000, 100_000, 150_000, 300_000, 500_000] as const;
+const PRESET_AMOUNTS = [
+  { value: 50_000, shortLabel: "50k" },
+  { value: 100_000, shortLabel: "100k" },
+  { value: 150_000, shortLabel: "150k" },
+  { value: 300_000, shortLabel: "300k" },
+  { value: 500_000, shortLabel: "500k" },
+] as const;
 const SLIDER_STEP = 5_000;
 
 function formatInputAmount(value: number): string {
@@ -96,12 +102,7 @@ export default function LoanSimulator() {
   }
 
   function handleAmountBlur() {
-    if (!Number.isFinite(amount) || amount <= 0) {
-      setAmount(MORTGAGE_MIN_AMOUNT);
-      setAmountText(formatInputAmount(MORTGAGE_MIN_AMOUNT));
-      return;
-    }
-    if (amount < MORTGAGE_MIN_AMOUNT) {
+    if (!Number.isFinite(amount) || amount <= 0 || amount < MORTGAGE_MIN_AMOUNT) {
       setAmount(MORTGAGE_MIN_AMOUNT);
       setAmountText(formatInputAmount(MORTGAGE_MIN_AMOUNT));
       return;
@@ -125,205 +126,218 @@ export default function LoanSimulator() {
   const isLowerRateTier = effectiveAmount >= MORTGAGE_LOWER_RATE_THRESHOLD;
 
   return (
-    <div className="simulator-grid">
-      {/* Panel de controles */}
-      <div className="simulator-controls">
-        <div className="simulator-field">
-          <label htmlFor={amountId} className="simulator-label">
-            ¿Cuánto financiamiento necesitas?
-          </label>
-          <div className="simulator-input-wrap" data-invalid={isBelowMin || undefined}>
-            <span className="simulator-currency" aria-hidden="true">
-              S/
-            </span>
-            <input
-              id={amountId}
-              type="text"
-              inputMode="decimal"
-              value={amountText}
-              onChange={handleAmountInput}
-              onBlur={handleAmountBlur}
-              aria-describedby={helpId}
-              aria-invalid={isBelowMin || undefined}
-              placeholder="150,000"
-              className="simulator-number-input"
-            />
-          </div>
-
-          <div className="simulator-range-block">
-            <input
-              id={rangeId}
-              type="range"
-              min={MORTGAGE_MIN_AMOUNT}
-              max={MORTGAGE_MAX_AMOUNT}
-              step={SLIDER_STEP}
-              value={sliderValue}
-              onChange={handleRangeChange}
-              aria-label="Seleccionar monto del préstamo"
-              className="simulator-range"
-              style={{ "--slider-progress": `${sliderProgress}%` } as React.CSSProperties}
-            />
-            <div className="simulator-range-labels" aria-hidden="true">
-              <span>S/ 20,000</span>
-              <span>S/ 100,000</span>
-              <span>S/ 1,000,000</span>
+    <div className="simulator-shell">
+      <div className="simulator-grid">
+        {/* Panel de controles */}
+        <div className="simulator-controls">
+          <div className="simulator-field">
+            <div className="simulator-label-row">
+              <label htmlFor={amountId} className="simulator-label">
+                Monto del préstamo
+              </label>
+              <span className="simulator-rate-pill" data-lower={isLowerRateTier}>
+                Tasa: {proposal.monthlyRatePercent}% mensual
+              </span>
             </div>
-          </div>
 
-          <div className="simulator-presets" role="group" aria-label="Montos de referencia">
-            {PRESET_AMOUNTS.map((preset) => {
-              const active = proposal.amount === preset && !isBelowMin;
-              return (
-                <button
-                  key={preset}
-                  type="button"
-                  className="simulator-preset-btn"
-                  aria-pressed={active}
-                  onClick={() => selectPreset(preset)}
-                >
-                  S/ {preset.toLocaleString("en-US")}
-                </button>
-              );
-            })}
-          </div>
+            <div className="simulator-input-wrap" data-invalid={isBelowMin || undefined}>
+              <span className="simulator-currency" aria-hidden="true">
+                S/
+              </span>
+              <input
+                id={amountId}
+                type="text"
+                inputMode="decimal"
+                value={amountText}
+                onChange={handleAmountInput}
+                onBlur={handleAmountBlur}
+                aria-describedby={helpId}
+                aria-invalid={isBelowMin || undefined}
+                placeholder="150,000"
+                className="simulator-number-input"
+              />
+            </div>
 
-          <div id={helpId} className="simulator-feedback">
-            {isBelowMin ? (
-              <p className="simulator-notice simulator-notice-warn" role="alert">
-                <AlertCircle size={16} aria-hidden="true" />
-                <span>
-                  El monto mínimo es <strong>S/ 20,000.00</strong>. La propuesta se muestra usando el mínimo referencial.
-                </span>
-              </p>
-            ) : proposal.exceedsStandardMax ? (
-              <p className="simulator-notice simulator-notice-info" role="status">
-                <Info size={16} aria-hidden="true" />
-                <span>
-                  Los montos superiores a <strong>S/ 1,000,000.00</strong> están sujetos a evaluación individual.
-                </span>
-              </p>
+            <div className="simulator-range-block">
+              <input
+                id={rangeId}
+                type="range"
+                min={MORTGAGE_MIN_AMOUNT}
+                max={MORTGAGE_MAX_AMOUNT}
+                step={SLIDER_STEP}
+                value={sliderValue}
+                onChange={handleRangeChange}
+                aria-label="Seleccionar monto del préstamo"
+                className="simulator-range"
+                style={{ "--slider-progress": `${sliderProgress}%` } as React.CSSProperties}
+              />
+              <div className="simulator-range-labels" aria-hidden="true">
+                <span>S/ 20,000</span>
+                <span>S/ 1,000,000</span>
+              </div>
+            </div>
+
+            <div className="simulator-presets" role="group" aria-label="Montos de referencia">
+              {PRESET_AMOUNTS.map(({ value, shortLabel }) => {
+                const active = proposal.amount === value && !isBelowMin;
+                return (
+                  <button
+                    key={value}
+                    type="button"
+                    className="simulator-preset-btn"
+                    aria-pressed={active}
+                    onClick={() => selectPreset(value)}
+                  >
+                    S/ {shortLabel}
+                  </button>
+                );
+              })}
+            </div>
+
+            {(isBelowMin || proposal.exceedsStandardMax) ? (
+              <div id={helpId}>
+                {isBelowMin ? (
+                  <p className="simulator-notice simulator-notice-warn" role="alert">
+                    <AlertCircle size={15} aria-hidden="true" />
+                    <span>
+                      Mínimo <strong>S/ 20,000.00</strong>. Mostrando cálculo base.
+                    </span>
+                  </p>
+                ) : (
+                  <p className="simulator-notice simulator-notice-info" role="status">
+                    <Info size={15} aria-hidden="true" />
+                    <span>
+                      Montos mayores a <strong>S/ 1,000,000</strong> sujetos a evaluación individual.
+                    </span>
+                  </p>
+                )}
+              </div>
             ) : (
-              <p className="simulator-help">
-                Rango estándar desde S/ 20,000 hasta S/ 1,000,000. Montos superiores sujetos a evaluación.
+              <p id={helpId} className="simulator-help">
+                Desde S/ 100,000 la tasa baja de 5% a 4% mensual.
               </p>
             )}
           </div>
+
+          <div className="simulator-field">
+            <span id={termLabelId} className="simulator-label">
+              Plazo
+            </span>
+            <div className="simulator-terms" role="radiogroup" aria-labelledby={termLabelId}>
+              {MORTGAGE_TERMS_MONTHS.map((term) => {
+                const selected = termMonths === term;
+                return (
+                  <button
+                    key={term}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    className="simulator-term-btn"
+                    onClick={() => setTermMonths(term)}
+                  >
+                    <strong>{term} meses</strong>
+                    <span>Capital al vencimiento</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Vista instantánea compacta solo en móvil para ver el resultado sin scrollear */}
+          <a href="#propuesta-simulador" className="simulator-mobile-preview">
+            <div>
+              <span>Cuota fija · {proposal.monthlyRatePercent}% · {proposal.termMonths} m</span>
+              <strong>{monthlyInterestFormatted} / mes</strong>
+            </div>
+            <span className="simulator-mobile-jump">
+              Ver detalle
+              <ArrowDown size={15} aria-hidden="true" />
+            </span>
+          </a>
         </div>
 
-        {/* Tramos de tasa */}
-        <div className="simulator-tiers" aria-label="Tasas de interés mensual por tramo">
-          <div className="simulator-tier" data-active={!isLowerRateTier}>
-            <span>Menor a S/ 100,000</span>
-            <strong>5% mensual</strong>
+        {/* Tarjeta de propuesta de financiamiento */}
+        <aside
+          id="propuesta-simulador"
+          className="simulator-proposal"
+          aria-label="Propuesta de financiamiento simulada"
+          aria-live="polite"
+        >
+          <div className="simulator-proposal-head">
+            <p className="simulator-kicker">Propuesta de financiamiento</p>
+            <p className="simulator-highlight-label">Cuota de interés mensual fija</p>
+            <p className="simulator-highlight-value">{monthlyInterestFormatted}</p>
           </div>
-          <div className="simulator-tier" data-active={isLowerRateTier}>
-            <span>Desde S/ 100,000</span>
-            <strong>4% mensual</strong>
-          </div>
-        </div>
 
-        {/* Selector de plazo */}
-        <div className="simulator-field">
-          <span id={termLabelId} className="simulator-label">
-            Plazo del préstamo
-          </span>
-          <div className="simulator-terms" role="radiogroup" aria-labelledby={termLabelId}>
-            {MORTGAGE_TERMS_MONTHS.map((term) => {
-              const selected = termMonths === term;
-              return (
-                <button
-                  key={term}
-                  type="button"
-                  role="radio"
-                  aria-checked={selected}
-                  className="simulator-term-btn"
-                  onClick={() => setTermMonths(term)}
-                >
-                  <strong>{term} meses</strong>
-                  <span>Capital al mes {term}</span>
-                </button>
-              );
-            })}
+          <dl className="simulator-breakdown">
+            <div>
+              <dt>Monto del préstamo</dt>
+              <dd>{amountFormatted}</dd>
+            </div>
+            <div>
+              <dt>Tasa de interés</dt>
+              <dd>{proposal.monthlyRatePercent}% mensual (fija)</dd>
+            </div>
+            <div>
+              <dt>Plazo</dt>
+              <dd>{proposal.termMonths} meses</dd>
+            </div>
+            <div className="simulator-breakdown-emphasis">
+              <dt>Total de intereses ({proposal.termMonths} meses)</dt>
+              <dd>{totalInterestFormatted}</dd>
+            </div>
+            <div>
+              <dt>
+                Comisión de colocación (4%)
+                <span className="simulator-dt-note">Pago único</span>
+              </dt>
+              <dd>{commissionFormatted}</dd>
+            </div>
+            <div>
+              <dt>
+                Gastos notariales de hipoteca
+                <span className="simulator-dt-note">Pago único · Sujeto a confirmación notarial</span>
+              </dt>
+              <dd>{notaryFormatted}</dd>
+            </div>
+            <div>
+              <dt>Devolución de capital al final del plazo</dt>
+              <dd>{finalCapitalFormatted}</dd>
+            </div>
+          </dl>
+
+          <div className="simulator-cta">
+            <Button
+              href={whatsappUrl}
+              isExternal
+              size="lg"
+              fullWidth
+              icon={<WhatsAppIcon className="size-5" />}
+              iconPosition="left"
+            >
+              Solicitar esta propuesta por WhatsApp
+            </Button>
           </div>
-        </div>
+        </aside>
       </div>
 
-      {/* Tarjeta de propuesta de financiamiento */}
-      <aside className="simulator-proposal" aria-label="Propuesta de financiamiento simulada" aria-live="polite">
-        <div className="simulator-proposal-head">
-          <p className="simulator-kicker">Propuesta de financiamiento</p>
-          <p className="simulator-highlight-label">Cuota de interés mensual fija</p>
-          <p className="simulator-highlight-value">{monthlyInterestFormatted}</p>
-          <p className="simulator-highlight-meta">
-            Tasa fija del {proposal.monthlyRatePercent}% mensual · Pago solo de interés
-          </p>
-        </div>
-
-        <dl className="simulator-breakdown">
-          <div>
-            <dt>Monto del préstamo</dt>
-            <dd>{amountFormatted}</dd>
-          </div>
-          <div>
-            <dt>Tasa de interés</dt>
-            <dd>{proposal.monthlyRatePercent}% mensual (fija)</dd>
-          </div>
-          <div>
-            <dt>Plazo</dt>
-            <dd>{proposal.termMonths} meses</dd>
-          </div>
-          <div className="simulator-breakdown-emphasis">
-            <dt>Total de intereses ({proposal.termMonths} meses)</dt>
-            <dd>{totalInterestFormatted}</dd>
-          </div>
-          <div>
-            <dt>
-              Comisión de colocación (4%)
-              <span className="simulator-dt-note">Pago único</span>
-            </dt>
-            <dd>{commissionFormatted}</dd>
-          </div>
-          <div>
-            <dt>
-              Gastos notariales de hipoteca
-              <span className="simulator-dt-note">Pago único · Sujeto a confirmación notarial</span>
-            </dt>
-            <dd>{notaryFormatted}</dd>
-          </div>
-          <div>
-            <dt>Devolución de capital al final del plazo</dt>
-            <dd>{finalCapitalFormatted}</dd>
-          </div>
-        </dl>
-
+      {/* Pie unificado de ancho completo: evita huecos sin repetir datos */}
+      <footer className="simulator-footnote">
         <p className="simulator-explanation">
           El plazo es de 12 o 24 meses y la cuota mensual es fija porque se calcula aplicando la tasa fija al capital
           prestado. Durante el plazo pagas solo el interés mensual; el capital se devuelve íntegramente al final del
           plazo.
         </p>
-
-        <div className="simulator-cta">
-          <Button
-            href={whatsappUrl}
-            isExternal
-            size="lg"
-            fullWidth
-            icon={<WhatsAppIcon className="size-5" />}
-            iconPosition="left"
-          >
-            Solicitar esta propuesta por WhatsApp
-          </Button>
+        <div className="simulator-footnote-meta">
           <Link href={mortgageTermsHref} prefetch={false} className="simulator-terms-link">
             Ver montos y condiciones completas
             <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
+          <p className="simulator-disclaimer">
+            Simulación referencial en soles. Sujeta a evaluación, tasación y formalización contractual.
+          </p>
         </div>
-
-        <p className="simulator-disclaimer">
-          Simulación referencial en soles. No constituye oferta ni aprobación de crédito; toda operación está sujeta a
-          evaluación, tasación, disponibilidad de capital y formalización contractual.
-        </p>
-      </aside>
+      </footer>
     </div>
   );
 }
