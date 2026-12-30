@@ -74,6 +74,7 @@ export const siteConfig = {
   navLinks: [
     { name: "Inicio", href: "/#inicio" },
     { name: "Financiamiento", href: "/#soluciones" },
+    { name: "Simulador", href: "/#simulador" },
     { name: "¿Cómo funciona?", href: "/#como-funciona" },
     { name: "Guías", href: "/guias" },
     { name: "Quiénes somos", href: "/#quienes-somos" },
@@ -114,6 +115,29 @@ Tipo de financiamiento: ${data.financingType}
 Finalidad: ${data.financingPurpose}
 
 Quedo atento a la información y evaluación correspondiente.`;
+}
+
+export function borrowerSimulationWhatsAppMessage(data: {
+  amountText: string;
+  monthlyRatePercent: number;
+  monthlyInterestText: string;
+  totalInterestText: string;
+  termMonths: number;
+  placementCommissionText: string;
+  notaryFeeText: string;
+  exceedsStandardMax?: boolean;
+}): string {
+  return `Hola BREICORP CAPITAL, realicé una simulación en la web y deseo evaluar esta propuesta:
+
+Monto del préstamo: ${data.amountText}
+Tasa de interés: ${data.monthlyRatePercent}% mensual (fija)
+Cuota de interés mensual: ${data.monthlyInterestText}
+Plazo: ${data.termMonths} meses (capital al vencimiento)
+Total de intereses en ${data.termMonths} meses: ${data.totalInterestText}
+Comisión de colocación (4%, pago único): ${data.placementCommissionText}
+Gastos notariales de hipoteca (sujeto a confirmación notarial): ${data.notaryFeeText}${data.exceedsStandardMax ? "\nNota: Monto superior a S/ 1,000,000.00, sujeto a evaluación individual." : ""}
+
+Quedo atento a los requisitos y siguientes pasos.`;
 }
 
 export function investorWhatsAppMessage(data: {

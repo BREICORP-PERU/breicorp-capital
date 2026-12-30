@@ -1,6 +1,7 @@
 import React from "react";
 import HeroSection from "@/components/sections/HeroSection";
 import ServicesSection from "@/components/sections/ServicesSection";
+import LoanSimulatorSection from "@/components/sections/LoanSimulatorSection";
 import HowItWorksSection from "@/components/sections/HowItWorksSection";
 import WhyChooseUsSection from "@/components/sections/WhyChooseUsSection";
 import AboutUsSection from "@/components/sections/AboutUsSection";
@@ -19,6 +20,10 @@ export default function HomePage() {
 
       {/* SECCIÓN 2 — SOLUCIONES DE FINANCIAMIENTO */}
       <ServicesSection />
+
+      {/* SIMULADOR PARA PRESTATARIOS */}
+      <LoanSimulatorSection />
+
       <CapitalStory />
 
       {/* SECCIÓN 3 — ¿CÓMO FUNCIONA? */}
