@@ -131,14 +131,9 @@ export default function LoanSimulator() {
         {/* Panel de controles */}
         <div className="simulator-controls">
           <div className="simulator-field">
-            <div className="simulator-label-row">
-              <label htmlFor={amountId} className="simulator-label">
-                Monto del préstamo
-              </label>
-              <span className="simulator-rate-pill" data-lower={isLowerRateTier}>
-                Tasa: {proposal.monthlyRatePercent}% mensual
-              </span>
-            </div>
+            <label htmlFor={amountId} className="simulator-label">
+              Monto del préstamo
+            </label>
 
             <div className="simulator-input-wrap" data-invalid={isBelowMin || undefined}>
               <span className="simulator-currency" aria-hidden="true">
@@ -217,6 +212,17 @@ export default function LoanSimulator() {
                 Desde S/ 100,000 la tasa baja de 5% a 4% mensual.
               </p>
             )}
+          </div>
+
+          <div className="simulator-tiers" aria-label="Tasas de interés mensual por tramo">
+            <div className="simulator-tier" data-active={!isLowerRateTier}>
+              <span>Menor a S/ 100,000</span>
+              <strong>5% mensual</strong>
+            </div>
+            <div className="simulator-tier" data-active={isLowerRateTier}>
+              <span>Desde S/ 100,000</span>
+              <strong>4% mensual</strong>
+            </div>
           </div>
 
           <div className="simulator-field">
