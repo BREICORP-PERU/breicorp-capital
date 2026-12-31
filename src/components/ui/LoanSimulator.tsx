@@ -77,6 +77,7 @@ export default function LoanSimulator() {
           monthlyInterestText: monthlyInterestFormatted,
           totalInterestText: totalInterestFormatted,
           termMonths: proposal.termMonths,
+          placementCommissionPercent: proposal.placementCommissionPercent,
           placementCommissionText: commissionFormatted,
           notaryFeeText: notaryFormatted,
           exceedsStandardMax: proposal.exceedsStandardMax,
@@ -89,6 +90,7 @@ export default function LoanSimulator() {
       notaryFormatted,
       proposal.exceedsStandardMax,
       proposal.monthlyRatePercent,
+      proposal.placementCommissionPercent,
       proposal.termMonths,
       totalInterestFormatted,
     ],
@@ -294,7 +296,7 @@ export default function LoanSimulator() {
             </div>
             <div>
               <dt>
-                Comisión de colocación (4%)
+                Comisión de colocación ({proposal.placementCommissionPercent}%)
                 <span className="simulator-dt-note">Pago único</span>
               </dt>
               <dd>{commissionFormatted}</dd>

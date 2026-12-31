@@ -123,6 +123,7 @@ export function borrowerSimulationWhatsAppMessage(data: {
   monthlyInterestText: string;
   totalInterestText: string;
   termMonths: number;
+  placementCommissionPercent: number;
   placementCommissionText: string;
   notaryFeeText: string;
   exceedsStandardMax?: boolean;
@@ -134,7 +135,7 @@ Tasa de interés: ${data.monthlyRatePercent}% mensual (fija)
 Cuota de interés mensual: ${data.monthlyInterestText}
 Plazo: ${data.termMonths} meses (capital al vencimiento)
 Total de intereses en ${data.termMonths} meses: ${data.totalInterestText}
-Comisión de colocación (4%, pago único): ${data.placementCommissionText}
+Comisión de colocación (${data.placementCommissionPercent}%, pago único): ${data.placementCommissionText}
 Gastos notariales de hipoteca (sujeto a confirmación notarial): ${data.notaryFeeText}${data.exceedsStandardMax ? "\nNota: Monto superior a S/ 1,000,000.00, sujeto a evaluación individual." : ""}
 
 Quedo atento a los requisitos y siguientes pasos.`;

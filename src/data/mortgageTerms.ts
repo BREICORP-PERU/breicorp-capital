@@ -19,6 +19,8 @@ export interface MortgageSimulation {
   monthlyRatePercent: number;
   monthlyInterest: number;
   totalInterest: number;
+  placementCommissionRate: number;
+  placementCommissionPercent: number;
   placementCommission: number;
   notaryFee: number;
   finalCapitalRepayment: number;
@@ -36,8 +38,9 @@ export function calculateMortgageProposal(
     safeAmount >= MORTGAGE_LOWER_RATE_THRESHOLD
       ? MORTGAGE_RATE_FROM_THRESHOLD
       : MORTGAGE_RATE_BELOW_THRESHOLD;
+  const placementCommissionRate = monthlyRate;
   const monthlyInterest = round2(safeAmount * monthlyRate);
-  const placementCommission = round2(safeAmount * MORTGAGE_PLACEMENT_COMMISSION_RATE);
+  const placementCommission = round2(safeAmount * placementCommissionRate);
 
   return {
     amount: safeAmount,
@@ -46,6 +49,8 @@ export function calculateMortgageProposal(
     monthlyRatePercent: monthlyRate * 100,
     monthlyInterest,
     totalInterest: round2(monthlyInterest * termMonths),
+    placementCommissionRate,
+    placementCommissionPercent: placementCommissionRate * 100,
     placementCommission,
     notaryFee: MORTGAGE_NOTARY_FEE_PEN,
     finalCapitalRepayment: safeAmount,
